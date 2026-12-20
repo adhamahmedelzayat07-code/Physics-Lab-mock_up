@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics lab theory bank</title>
+<meta name="claude:search" content="An interactive practice test bank for a first-year mechanics lab with eight experiments, from position-velocity-acceleration to angular momentum. Each experiment has concept multiple-choice questions plus simulated Capstone-style graphs with coordinate, delta, highlight, linear-fit, area and tangent tools for reading numbers and answering calculation questions. Fresh data sets can be generated for endless practice. Looks like an engineering datasheet with a cobalt title strip.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0f1a,#e8ecf8);--mute:light-dark(#4a5470,#9aa6c4);--zone:light-dark(#eef2ff,#131a30);--line:light-dark(#d5dcf0,#27304d);--co:#1240e0;--co2:light-dark(#1240e0,#7d9bff);--ok:light-dark(#0c7a43,#4fd18b);--bad:light-dark(#c0262d,#ff7a7f);--card:light-dark(#ffffff,#0f1426)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--co2);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.top{background:#1240e0;color:#fff;padding:22px 0 18px}
+header.top h1{font-size:clamp(28px,4.4vw,46px);font-weight:700}
+header.top p{margin:8px 0 0;max-width:70ch;color:#dfe6ff}
+.score{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-family:"Space Grotesk",Inter,sans-serif;font-size:15px}
+.score b{font-size:22px}
+nav.exps{background:var(--zone);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav.exps .row{display:flex;gap:6px;padding:8px 0}
+nav.exps button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:9px 13px;min-height:44px;font-size:14px;font-weight:500;white-space:nowrap}
+nav.exps button[aria-current=true]{background:#1240e0;border-color:#1240e0;color:#fff}
+</style>
+<header class="top">
+  <div class="wrap">
+    <h1>Physics lab theory bank</h1>
+    <p>Concept questions plus Capstone-style graphs for every experiment. Use the analysis tools on each graph (coordinates, delta, highlight with linear fit, mean and area, tangent slope) to pull numbers off the data, then answer.</p>
+    <div class="score" id="score"></div>
+  </div>
+</header>
+<nav class="exps" aria-label="Experiments"><div class="wrap"><div class="row scroll" id="nav"></div></div></nav>
+
+<style>
+main{padding:26px 0 60px}
+.exphead{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:12px}
+.exphead h2{font-size:clamp(26px,3.6vw,38px)}
+.exphead p{margin:6px 0 0;color:var(--mute);max-width:72ch}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--ink);background:var(--card);border-radius:8px;padding:9px 14px;min-height:44px;font-weight:600;font-size:14px}
+.btn.pri{background:#1240e0;border-color:#1240e0;color:#fff}
+h3.part{font-size:22px;margin:30px 0 4px}
+.partnote{color:var(--mute);margin:0 0 14px;font-size:15px}
+.qs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
+.q{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:14px 16px}
+.q .hd{display:flex;gap:10px;align-items:baseline}
+.q .n{flex:none;background:var(--ink);color:var(--bg);font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;font-size:13px;border-radius:5px;padding:1px 8px}
+.q .tx{font-weight:500}
+.opts{display:grid;gap:6px;margin-top:10px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:transparent;border-radius:8px;padding:9px 11px;min-height:44px;font-size:15px}
+.opt::before{content:"";flex:none;width:16px;height:16px;margin-top:3px;border:2px solid var(--mute);border-radius:50%}
+.opt.pick::before{border-color:var(--co2);background:radial-gradient(var(--co2) 45%,transparent 50%)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.numrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.numrow input{width:11em;font-size:16px;padding:9px 10px;border:1px solid var(--mute);border-radius:8px;background:var(--bg);min-height:44px}
+.numrow .u{color:var(--mute);font-size:15px}
+.fb{margin-top:10px;font-size:15px}
+.fb .v{font-weight:600}
+.fb .v.ok{color:var(--ok)}.fb .v.no{color:var(--bad)}
+.sol{margin-top:8px;padding:10px 12px;background:var(--zone);border-radius:8px;font-size:14.5px}
+.hint{color:var(--mute);font-size:14px;margin-top:6px}
+.linkb{border:0;background:none;color:var(--co2);font-weight:600;padding:8px 2px;min-height:40px;font-size:14px;text-decoration:underline}
+</style>
+<main><div class="wrap" id="app"></div></main>
+
+<style>
+.stim{margin-top:34px;border-top:1px solid var(--line);padding-top:18px}
+.stim h3{font-size:22px}
+.stim .intro{margin:6px 0 10px;max-width:80ch}
+.given{display:flex;flex-wrap:wrap;gap:6px 16px;background:var(--zone);border-radius:8px;padding:10px 12px;font-size:14.5px;font-family:"Space Grotesk"}
+.panel{border:1px solid var(--line);border-radius:10px;margin-top:12px;background:var(--card);overflow:hidden}
+.tools{display:flex;flex-wrap:wrap;gap:6px;padding:8px;border-bottom:1px solid var(--line);background:var(--zone);align-items:center}
+.tools button{border:1px solid var(--line);background:var(--card);border-radius:7px;padding:7px 11px;min-height:40px;font-size:14px;font-weight:500}
+.tools button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tools .sep{flex:1}
+.tools .tip{font-size:13px;color:var(--mute);flex-basis:100%;padding:2px 4px 0}
+canvas.g{display:block;width:100%;touch-action:none;cursor:crosshair}
+.ro{border-top:1px solid var(--line);padding:10px 12px;font-size:14px;display:grid;gap:8px}
+.ro .lab{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;font-size:13px;color:var(--mute)}
+.ro table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.ro td,.ro th{padding:4px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.ro th{font-weight:600;font-size:13px;color:var(--mute)}
+.rng{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.rng input{width:6.5em;font-size:16px;padding:6px 8px;border:1px solid var(--mute);border-radius:7px;background:var(--bg)}
+.empty{color:var(--mute)}
+.sample{font-size:13px;color:var(--mute);margin-top:8px}
+</style>
+
+<script>
+{
+const G0=9.81;
+/* ---------- helpers ---------- */
+function RNG(seed){let a=seed>>>0;const n=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  const R={n,u:(x,y)=>x+(y-x)*n(),g:s=>{let u=0;while(!u)u=n();return s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*n())},pick:a=>a[Math.floor(n()*a.length)],
+  shuf:a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(n()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}};return R}
+const rd=(x,d)=>+x.toFixed(d);
+const ts=(t0,t1,dt)=>{const n=Math.round((t1-t0)/dt),a=[];for(let i=0;i<=n;i++)a.push(rd(t0+i*dt,4));return a};
+const near=(xs,x)=>{let lo=0,hi=xs.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(xs[m]<x)lo=m;else hi=m}return Math.abs(xs[lo]-x)<=Math.abs(xs[hi]-x)?lo:hi};
+const span=(xs,a,b)=>{const r=[];xs.forEach((x,i)=>{if(x>=a-1e-9&&x<=b+1e-9)r.push(i)});return r};
+function fit(xs,ys){const n=xs.length;if(n<2)return null;let sx=0,sy=0,sxx=0,sxy=0,syy=0;for(let i=0;i<n;i++){sx+=xs[i];sy+=ys[i];sxx+=xs[i]*xs[i];sxy+=xs[i]*ys[i];syy+=ys[i]*ys[i]}
+  const d=n*sxx-sx*sx;if(!d)return null;const m=(n*sxy-sx*sy)/d,b=(sy-m*sx)/n,den=Math.sqrt(d*(n*syy-sy*sy));return{m,b,r:den?(n*sxy-sx*sy)/den:1}}
+const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
+const trapz=(xs,ys)=>{let s=0;for(let i=1;i<xs.length;i++)s+=(xs[i]-xs[i-1])*(ys[i]+ys[i-1])/2;return s};
+const pick=(a,ix)=>ix.map(i=>a[i]);
+function fmt(v,s=4){if(v===0)return"0";if(!isFinite(v))return"—";const a=Math.abs(v);if(a<1e-3||a>=1e5){return v.toExponential(s-1).replace("e","×10^").replace("+","")}return String(+v.toPrecision(s))}
+const fsci=v=>{const a=Math.abs(v);if(a&&a<1e-2){const e=Math.floor(Math.log10(a)),m=v/10**e;return`${m.toFixed(3)}×10<sup>${e}</sup>`}return fmt(v)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const COL=["#2a5cf5","#c2185b","#0f9d8a","#e2711d","#7b3fe4"];
+function crests(xs,ys,from){const c=[];for(let i=1;i<ys.length-1;i++)if(xs[i]>from&&ys[i]>ys[i-1]&&ys[i]>=ys[i+1])c.push(i);return c}
+
+/* question builders; first option of mc is the correct one */
+const num=(q,ans,unit,o={})=>({k:"num",q,ans,unit,rel:o.rel??0.04,abs:o.abs??0,hint:o.hint||"",sol:o.sol||""});
+const mc=(q,opts,sol)=>({k:"mc",q,opts,sol:sol||""});
+
+/* ---------- concept banks ---------- */
+const C={
+0:[
+["Accuracy of a measurement describes:",["How close the measured value is to the true (accepted) value","How close repeated measurements are to each other","How many significant figures the reading has","The smallest division on the instrument"],"Accuracy = closeness to the true value. Closeness of repeated readings to each other is precision."],
+["Five readings are tightly grouped but all lie far from the accepted value. The data set is:",["Precise but not accurate","Accurate but not precise","Both accurate and precise","Neither accurate nor precise"],"Tight grouping = precise; far from the true value = not accurate (a systematic error is likely)."],
+["Percentage difference (rather than percentage error) is used when:",["Two experimental values are compared and no accepted value exists","An experimental value is compared with a theoretical value","The result has fewer than three significant figures","The measurement was taken with a vernier caliper"],"% Diff = |V₁ − V₂| / ((V₁+V₂)/2) × 100%. It measures consistency between two measured values."],
+["You measure g = 9.70 m/s². Taking 9.81 m/s² as accepted, the percentage error is about:",["1.1 %","0.11 %","1.5 %","11 %"],"|9.70 − 9.81| / 9.81 × 100% ≈ 1.1 %."],
+["How many significant figures are in 0.004050?",["4","3","6","7"],"Leading zeros are not significant; the zero between 4 and 5 and the trailing zero after the decimal point are. 4, 0, 5, 0 → 4 s.f."],
+["A vernier caliper reads 23 mm on the main scale, the 7th vernier line coincides (0.05 mm per line), and the zero error is +0.10 mm. The length is:",["23.25 mm","23.45 mm","23.35 mm","23.07 mm"],"Final = main + vernier − zero error = 23 + 7×0.05 − 0.10 = 23.25 mm."],
+["The micrometer screw gauge in this lab reads to the nearest:",["0.01 mm","0.05 mm","0.1 mm","1 mm"],"The thimble divides one turn into fine steps; readings are to 0.01 mm (the vernier caliper gives 0.05 mm)."],
+["The slope of a straight-line fit of y against x always has units of:",["(unit of y) ÷ (unit of x)","(unit of y) × (unit of x)","the unit of y","no units"],"m = Δy/Δx, so its unit is y-unit per x-unit (e.g. m/s for position vs time)."],
+["Expressed in SI base units, pressure is:",["kg m⁻¹ s⁻²","kg m s⁻²","kg m² s⁻²","kg m⁻² s⁻¹"],"P = F/A = (kg m s⁻²)/m² = kg m⁻¹ s⁻²."]],
+1:[
+["The slope of a linear fit to a group of points on a position–time graph gives:",["The average velocity over that interval","The instantaneous velocity at the first point","The displacement over the interval","The average acceleration"],"Slope over an interval = average value of the derivative, here average velocity."],
+["The slope of the tangent line at one instant on a velocity–time graph gives:",["The instantaneous acceleration","The average velocity","The displacement up to that instant","The change in velocity"],"Derivative of v at a point = tangent slope = instantaneous acceleration."],
+["The area under an acceleration–time graph over an interval equals:",["The change in velocity over the interval","The displacement","The average acceleration","The final velocity"],"∫a dt = Δv."],
+["The position–time graph of the fan cart is an upward-opening parabola. The velocity–time graph is then:",["A straight line with positive slope","A horizontal line","An upward parabola","A straight line with negative slope"],"x = ½at² ⇒ v = at, a straight line whose slope is a."],
+["Under a constant fan thrust (no noise), the acceleration–time graph is ideally:",["A horizontal line at a non-zero value","A straight line through the origin","A parabola","Zero everywhere"],"Constant force ⇒ constant acceleration ⇒ flat a–t line."],
+["When the cart hits the end-stop, the acceleration–time graph shows:",["A large sudden spike, then values near zero","A smooth gradual rise","No change at all","A constant negative value for the rest of the run"],"The stop changes the velocity to zero in a very short time, giving a large |a| spike; once at rest, a ≈ 0."],
+["Which Capstone tool gives Δx between two chosen points on the position graph?",["The coordinate tool with its Delta tool","Highlight + Mean","Area under highlighted region","Linear curve fit"],"Place a coordinate on the first point, open Delta, drag it to the second point and read Δ."],
+["At one instant the velocity reading is zero but the velocity graph has a non-zero slope. The cart is:",["Momentarily at rest but accelerating","Moving at constant speed","At rest with zero acceleration","Moving backwards at constant speed"],"v = 0 (graph value) while a = slope ≠ 0, e.g. the moment the fan starts the cart."]],
+2:[
+["Just as the pendulum passes its lowest point:",["Kinetic energy is maximum and potential energy is minimum","Both energies are maximum","Kinetic energy is zero","Potential energy is maximum"],"At the bottom h = 0, so all mechanical energy is kinetic."],
+["With h measured from the lowest point, the height of the bob at angle θ is:",["h = L(1 − cos θ)","h = L cos θ","h = L sin θ","h = L(1 − sin θ)"],"The vertical distance from pivot to bob is L cos θ, so the rise above the lowest point is L − L cos θ."],
+["For small angles, the period of an ideal pendulum depends on:",["Only the length and g","The mass and the length","The release angle and the mass","Only the mass"],"T = 2π√(L/g); mass cancels."],
+["The kinetic energy graph shows how many maxima per period of the angle graph?",["Two","One","Four","None"],"The bob passes the lowest point twice per full oscillation, so KE (and U) peaks twice per period."],
+["In the calculator, the speed is entered as v = L·dθ/dt. This uses:",["v = ωr, with r = L and ω = dθ/dt in rad/s","v = Δx/Δt with x = L","v = √(2gL)","v = L/T"],"Tangential speed = angular speed × radius; θ must be in radians so ω is in rad/s."],
+["You double the bob mass and repeat. Which statement is right?",["KE and U both double, total energy is still conserved and the period is unchanged","The period doubles","Total energy stops being conserved","KE doubles but U stays the same"],"Both energies are proportional to m; conservation and the period do not depend on m."],
+["Released from 52°, the measured period compared with 2π√(L/g) is:",["Slightly longer","Exactly equal","Slightly shorter","Half as long"],"The small-angle formula underestimates the period for large amplitudes (sin θ < θ)."],
+["Why must the angle be in radians in v = L·dθ/dt?",["So that ω comes out in rad/s and v in m/s","Because Capstone cannot plot degrees","So the period is shorter","To avoid negative angles"],"Arc length s = Lθ holds only with θ in radians."]],
+3:[
+["The coefficient of restitution is calculated as:",["e = (speed just after impact) / (speed just before impact)","e = (speed before) / (speed after)","e = h_after / h_before","e = KE_after / KE_before"],"Speed ratio across the impact. (From heights or KE, a square root is needed.)"],
+["Using bounce heights, e equals:",["√(h_after / h_before)","h_after / h_before","(h_after / h_before)²","h_before / h_after"],"v = √(2gh) ⇒ v_after/v_before = √(h_after/h_before)."],
+["A collision with e = 0 is:",["Perfectly inelastic: the ball does not rebound","Perfectly elastic","Elastic with half the energy lost","Impossible"],"e = 0 means zero rebound speed; e = 1 is perfectly elastic."],
+["The fraction of kinetic energy kept at an impact is:",["e²","e","1 − e","√e"],"KE ∝ v², so KE_after/KE_before = e²."],
+["At the top of a vertical rebound arc, the kinetic energy reading is about:",["Zero","Maximum","Equal to the potential energy","Negative"],"The ball momentarily stops at the top."],
+["Why is the origin of the video coordinates placed at the floor?",["So y is the height above the impact surface and PE = mgy is zero there","So the ball is tracked faster","So the frame rate is calibrated","So velocities come out positive"],"PE is measured from the floor, where the ball hits."],
+["Between two impacts the E_tot plot is roughly flat because:",["Only gravity (a conservative force) acts, air drag is small","The ball is at rest","Energy is created in the air","Capstone smooths the data"],"Losses happen at the impacts; during flight mechanical energy is nearly conserved."],
+["Recording the video at a higher frame rate mainly helps to:",["Capture points closer to the instant of impact","Make the ball heavier","Increase e","Reduce gravity"],"More frames per second ⇒ the last point before and first point after the impact are closer to the real impact."]],
+4:[
+["The most general statement of Newton's second law is:",["F_net = dp/dt","F_net = mv","F_net = m/a","F_net = Δv"],"With constant mass, dp/dt reduces to ma."],
+["In the force–acceleration graph, the slope of the linear fit is:",["The mass of the system","The net force","The acceleration","1/mass"],"F = ma ⇒ slope of F vs a = m."],
+["You add the 250 g bar to the cart and redo the F–a graph. The slope should:",["Increase by about 0.250 kg","Stay the same","Halve","Decrease by 0.250 kg"],"The slope is the total accelerated mass."],
+["Which part of the velocity–time graph is used to get the acceleration?",["The linear (straight) portion after release, before the end-stop","The flat part before release","The spike at the end-stop","The whole run"],"Constant acceleration only in the straight region."],
+["The average force on the cart over the highlighted region is found with:",["Statistics → Mean on the highlighted force data","Linear fit slope of the force graph","Area under the force graph","The Delta tool"],"Mean of the force readings over the same interval as the acceleration."],
+["While the cart accelerates, the string tension compared with the hanging weight m_h·g is:",["Smaller","Larger","Equal","Zero"],"The hanger accelerates downward: m_h g − T = m_h a ⇒ T < m_h g."],
+["A non-zero intercept on the F–a fit most likely indicates:",["Friction or a sensor offset","That mass is not constant","That F = ma is wrong","That acceleration was negative"],"At a = 0 some force is still needed to overcome friction (or the sensor is offset)."],
+["Inertial mass is a measure of:",["An object's resistance to changes in its motion","Its weight","Its volume","Its speed"],"It is the m in F = ma."]],
+5:[
+["In F_s = −kΔℓ, the negative sign means:",["The spring force opposes the elongation","k is negative","The spring is compressed","Energy is lost"],"Restoring force points back toward equilibrium."],
+["In a graph of F_g (N) versus elongation Δℓ (m), the slope is:",["The spring constant k, in N/m","1/k","The mass","g"],"At equilibrium mg = kΔℓ."],
+["Beyond the elastic limit, the F–Δℓ data:",["No longer follow a straight line","Have a larger slope that stays linear","Go to zero","Become negative"],"Hooke's law holds only below the elastic limit."],
+["Quadrupling the hanging mass changes the period of oscillation by a factor of:",["2","4","1/2","1"],"T = 2π√(m/k) ⇒ T ∝ √m."],
+["Using a stiffer spring (larger k) with the same mass gives:",["A shorter period","A longer period","The same period","No oscillation"],"T ∝ 1/√k."],
+["Why time several oscillations (crest to crest) instead of one?",["It reduces the relative error in T","It changes the period","It removes damping","It increases the amplitude"],"The reading error is spread over many periods."],
+["In the vertical spring–mass system the energy forms present are:",["Kinetic, gravitational potential and spring potential","Kinetic only","Gravitational potential only","Heat only"],"In the ideal case their sum is constant."],
+["For an ideal spring–mass system, the period depends on the amplitude:",["Not at all","Strongly: larger amplitude, longer period","Only for heavy masses","Only for soft springs"],"SHM period is independent of amplitude."]],
+6:[
+["Newton's first law says that when the net force on the car is zero:",["Its velocity is constant (a = 0)","It must be at rest","It slows down","Its acceleration is constant but non-zero"],"Zero net force ⇒ zero acceleration ⇒ constant velocity (possibly zero)."],
+["On the horizontal track the normal force on the car is:",["N = Mg","N = mg","N = (M + m)g","N = 0"],"No vertical acceleration ⇒ N − Mg = 0."],
+["At constant velocity, the horizontal force balance is:",["T_R − T_L − f_k = 0","T_R + T_L = f_k","T_R = T_L","f_k = Mg"],"Net horizontal force is zero."],
+["With hanger masses m_h and m_h + m, the kinetic friction force is:",["f_k = mg","f_k = m_h g","f_k = (m_h + m)g","f_k = Mg"],"T_R − T_L = (m_h + m)g − m_h g = mg."],
+["The coefficient of kinetic friction is found from:",["μ_k = m / M","μ_k = M / m","μ_k = mg","μ_k = m_h / M"],"μ_k = f_k / N = mg / Mg."],
+["The velocity graph slopes downward after release. To get constant velocity you should:",["Add a little more hanging mass m","Remove mass from the right hanger","Push the car harder","Lower the track"],"Decreasing v means friction exceeds mg; increase m."],
+["Why is the initial point chosen just after the hand releases the car?",["The hand's force no longer acts, so only the strings and friction act","Because the velocity is largest there","Because the force sensor resets","To include the push in the average"],"The push is an extra external force; exclude it."],
+["The unit of μ_k is:",["None (dimensionless)","N","N/kg","kg"],"Ratio of two forces."]],
+7:[
+["Total linear momentum of the two carts is conserved when:",["The net external force on the system is zero","Kinetic energy is conserved","The carts have equal masses","The carts stick together"],"Internal collision forces cancel in pairs."],
+["In an elastic collision:",["Both momentum and kinetic energy are conserved","Only kinetic energy is conserved","Only momentum is conserved and KE increases","Neither is conserved"],"Elastic ⇒ p and KE conserved."],
+["In a perfectly inelastic collision the carts:",["Stick together and move with one common velocity","Bounce apart with equal speeds","Both stop","Exchange velocities"],"Velcro bumpers; maximum KE loss with p still conserved."],
+["Equal masses, elastic collision, blue initially at rest. After the collision:",["Red stops and blue moves with red's initial velocity","Both move with half the speed","Red bounces back at the same speed","Both stop"],"Equal masses exchange velocities in an elastic collision."],
+["Blue carries the 250 g bar and is hit elastically by red. After the collision red:",["Moves backwards (negative velocity) with a smaller speed","Stops","Moves forward faster","Moves forward with the same speed"],"v₁f = (m₁ − m₂)v₁ᵢ/(m₁ + m₂) < 0 when m₂ > m₁."],
+["Why read P and KE immediately before and immediately after the collision?",["To minimise the effect of friction acting over time","Because the sensors only work then","To get the largest numbers","Because momentum changes during free motion"],"Friction slowly changes p; read close to the impact."],
+["Which bumpers give the (nearly) elastic collision?",["Magnetic bumpers","Velcro bumpers","No bumpers","Rubber bands taped to the carts"],"Magnets repel without contact; Velcro makes them stick."],
+["Why is one cart's velocity sign reversed in Hardware Setup?",["The carts face opposite directions, so one sensor reads motion with the opposite sign","To make momentum positive","To double the data rate","To cancel friction"],"Both velocities must use one common positive direction."]],
+8:[
+["Angular momentum of a rotating object is:",["L = Iω","L = ½Iω²","L = mω","L = I/ω"],"Rotational analogue of p = mv."],
+["Angular momentum of the disk + ring is conserved when:",["The net external torque is zero","Kinetic energy is conserved","The ring is lighter than the disk","The disk is not rotating"],"No external torque ⇒ L_i = L_f."],
+["When the ring lands on the spinning disk, the angular velocity:",["Decreases, because the moment of inertia increases","Increases","Stays the same","Drops to zero"],"I_i ω_i = I_f ω_f with I_f > I_i."],
+["The moment of inertia of the ring about its centre is:",["½ m_r (r_in² + r_out²)","m_r r_out²","½ m_r r_out²","m_r (r_out − r_in)²"],"Annular ring formula from the manual."],
+["The rotational kinetic energy in this collision:",["Decreases, with KE_f/KE_i = I_i/I_f","Is conserved","Increases","Doubles"],"With L constant, KE = L²/(2I) falls as I grows."],
+["Why measure ω just before and just after the ring touches the disk?",["To reduce the effect of bearing friction and noise over time","Because the sensor resets","To get a larger ω","Because I changes slowly"],"The manual reads the points either side of contact."],
+["A skater pulls in her arms and spins faster because:",["Her moment of inertia decreases while L stays constant","Her angular momentum increases","Friction disappears","Her mass decreases"],"L = Iω constant ⇒ smaller I, larger ω."],
+["The SI unit of angular momentum is:",["kg·m²/s","kg·m/s","kg·m²/s²","N·m"],"I (kg·m²) × ω (1/s)."]]
+};
+
+const C2={
+0:[
+["Following the significant-figure rules, 2.50 kg × 9.81 m/s² should be reported as:",["24.5 N","24.525 N","25 N","24.53 N"],"Both factors have 3 s.f., so the product keeps 3 s.f."],
+["When adding or subtracting measurements, the result keeps:",["The fewest decimal places among the values","The fewest significant figures","All digits from the calculator","Two decimal places always"],"Addition and subtraction are limited by decimal places; multiplication and division by significant figures."],
+["When should you round in a multi-step calculation?",["Only at the final step","After every step","Before starting","Never"],"Rounding early lets rounding errors build up."],
+["An exact conversion such as 1 min = 60 s has:",["Infinitely many significant figures","Two significant figures","One significant figure","No significant figures"],"Defined constants do not limit precision."],
+["A caliper's zero error is +0.10 mm. To correct a reading you:",["Subtract 0.10 mm","Add 0.10 mm","Multiply by 0.10","Ignore it"],"Final = main + vernier − zero error."],
+["How many base units does the SI system have?",["7","5","3","10"],"Metre, kilogram, second, ampere, kelvin, mole, candela."],
+["The prefix micro (µ) means:",["10⁻⁶","10⁻³","10⁻⁹","10⁶"],"milli = 10⁻³, micro = 10⁻⁶, nano = 10⁻⁹."],
+["In base SI units, work (energy) is:",["kg m² s⁻²","kg m s⁻²","kg m² s⁻¹","kg m⁻¹ s⁻²"],"W = F·d = (kg m s⁻²)(m)."],
+["In y = mx + b from a linear fit, b is:",["The y-intercept, the value of y when x = 0","The slope","The correlation coefficient","The x-intercept"],"m is the slope, b the intercept."],
+["Two classmates measure g = 9.70 and 9.85 m/s². Their percentage difference is about:",["1.5 %","1.1 %","0.4 %","15 %"],"|9.70 − 9.85| / 9.775 × 100 ≈ 1.5 %."],
+["Before you switch on any apparatus in the lab you must:",["Have the instructor inspect it","Turn off the computer","Take it apart to check it","Move it to the table edge"],"Safety rule: no activation until the instructor checks the setup."],
+["A correlation coefficient r very close to 1 for a linear fit means:",["The data lie very close to a straight line","The slope equals 1","The intercept is zero","The data are inaccurate"],"r measures how well a straight line describes the data."],
+["A reading of 12.345678 g is written from a scale that shows 2 decimal places. This is wrong because it:",["Overstates the precision of the measurement","Understates the precision","Uses the wrong unit","Has too few significant figures"],"Report only the digits the instrument can resolve: 12.35 g."]],
+1:[
+["Displacement is defined as:",["Δx = x_f − x_i","The total path length travelled","x_f + x_i","v × a"],"Displacement depends only on the end points."],
+["Instantaneous velocity is the limit of Δx/Δt as:",["Δt → 0","Δx → 0","Δt → ∞","v → 0"],"It is the derivative dx/dt."],
+["The area under a velocity–time graph over an interval equals:",["The displacement","The acceleration","The average velocity","The final position"],"∫v dt = Δx."],
+["The unit of the area under a velocity–time graph is:",["m","m/s","m/s²","s"],"(m/s) × s = m."],
+["Where the position–time graph is flat (horizontal), the velocity is:",["Zero","Maximum","Negative","Equal to the acceleration"],"Slope zero ⇒ v = 0."],
+["A negative slope on a position–time graph means the cart is:",["Moving in the negative direction","Slowing down","Speeding up","At rest"],"Slope = velocity; its sign gives the direction."],
+["Why is the track levelled with the angle indicator before the run?",["So gravity does not add an extra acceleration along the track","To calibrate the fan","To make the cart lighter","To increase friction"],"A tilt adds g sin θ along the track."],
+["Average acceleration is defined as:",["Δv/Δt","Δx/Δt","v/x","Δt/Δv"],"Change in velocity per unit time."],
+["Over an interval where the velocity is changing, the tangent slope at one point and the fit slope over the interval on x–t:",["Generally differ","Are always equal","Are both zero","Have different units"],"One is instantaneous, the other an average."],
+["Which of the three plots is usually the noisiest?",["Acceleration, because it is a derivative of a derivative of position","Position","Velocity","All are equally noisy"],"Each differentiation amplifies noise."],
+["The coordinate (y-value) of the acceleration–time graph at one instant gives:",["The instantaneous acceleration","The change in velocity","The displacement","The average velocity"],"Read the value directly."],
+["If the a–t graph is a horizontal line at 0.25 m/s², the v–t graph over the same time is:",["A straight line of slope 0.25 m/s²","Horizontal at 0.25 m/s","A parabola","Zero"],"Constant a ⇒ v changes linearly."]],
+2:[
+["Ignoring friction, the total mechanical energy of the pendulum is:",["Constant","Zero at the lowest point","Maximum at the turning points only","Always increasing"],"E_tot = KE + U = constant."],
+["Just at the moment of release from rest, the mechanical energy is:",["Entirely potential","Entirely kinetic","Half kinetic, half potential","Zero"],"v = 0, h is maximum."],
+["The angle graph oscillates about zero because:",["Zero angle is the equilibrium and the bob swings to both sides","The bob never reaches equilibrium","The angle is measured from the highest point","The sensor is miscalibrated"],"θ is measured from the vertical."],
+["Can the potential energy plot go negative in this experiment?",["No, because h ≥ 0 when measured from the lowest point","Yes, whenever θ is negative","Yes, at the bottom","Only for heavy bobs"],"h = L(1 − cos θ) is never negative."],
+["The velocity reading is negative at an instant. The kinetic energy reading is:",["Positive","Negative","Zero","Undefined"],"KE = ½mv² ≥ 0."],
+["How do the peaks of the KE and U graphs line up?",["Peaks of one coincide with troughs of the other","They coincide","They never peak","Both are flat"],"Energy moves back and forth between the two."],
+["If the pendulum length is quadrupled, the (small-angle) period:",["Doubles","Quadruples","Halves","Stays the same"],"T ∝ √L."],
+["The multi-coordinates tool is useful here because it:",["Reads all plots at the same instant","Fits a line to the data","Computes the area","Changes the units"],"One vertical line gives θ, KE, U and E_tot together."],
+["If the angle graph has a period of 1.20 s, the KE graph repeats every:",["0.60 s","1.20 s","2.40 s","0.30 s"],"KE peaks twice per oscillation."],
+["The vertical drop in KE between an equilibrium crossing and the next turning point represents:",["The kinetic energy converted into potential energy","The total energy","The mass","The period"],"KE lost = U gained."],
+["Air resistance would show up on the E_tot plot as:",["A slow, steady decrease","A sudden jump up","Oscillations of growing size","Nothing"],"Mechanical energy is gradually dissipated."],
+["During one complete oscillation, U reaches its maximum:",["Twice, once at each turning point","Once","Four times","Never"],"Each turning point is a maximum of height."]],
+3:[
+["The mechanical energy of the ball is:",["½mv² + mgh","mgh only","½mv² only","mv + mgh"],"KE + PE."],
+["For a real ball, the coefficient of restitution lies:",["Between 0 and 1","Above 1","Below 0","Exactly at 1"],"Some kinetic energy is always lost."],
+["A ball with low elasticity, compared with a highly elastic one:",["Comes to rest quickly after dropping","Bounces more times","Bounces higher","Gains energy at each impact"],"Small e ⇒ large losses each impact."],
+["In the closed system of ball plus surroundings, the total energy:",["Remains constant","Decreases at each bounce","Increases at each bounce","Becomes zero when the ball stops"],"Energy changes form (heat, sound, deformation) but is conserved."],
+["Within one free-flight arc, KE and PE:",["Change in opposite directions: one rises as the other falls","Both rise","Both fall","Both stay constant"],"Gravity trades one for the other."],
+["Dragging the calibration bar to an object of known length in the video:",["Sets the scale from video pixels to real metres","Tracks the ball","Measures the mass","Changes the frame rate"],"Without it, distances are in pixels."],
+["Over the whole process from release to rest, which quantity is conserved?",["The total energy of the system","The mechanical energy of the ball","The kinetic energy","The potential energy"],"Mechanical energy is not conserved at impacts."],
+["Velocities from video tracking are noisy mainly because:",["They come from differentiating frame-to-frame positions","The ball is heavy","Gravity changes","The calibration is too long"],"Small position errors become large velocity errors."],
+["Successive rebound heights of a ball with constant e form a ratio of:",["e²","e","1/e","1"],"h ∝ v², v scales by e."],
+["A ball with e = 0.80 dropped from 1.00 m rebounds to about:",["0.64 m","0.80 m","0.90 m","0.40 m"],"h = e²h₀."],
+["If e = 1, each bounce reaches:",["The same height as the release","Half the height","Zero height","A greater height"],"Perfectly elastic: no energy lost."],
+["Adding heat, sound and deformation energy to the plotted mechanical energy would give a sum that is:",["Constant","Decreasing at each impact","Increasing at each impact","Equal to KE"],"Total energy is conserved."],
+["At each impact, the mechanical energy of the ball:",["Drops suddenly by a finite amount","Increases","Stays the same","Oscillates"],"The step is the energy dissipated."]],
+4:[
+["The newton in base SI units is:",["kg m s⁻²","kg m s⁻¹","kg m² s⁻²","kg s⁻²"],"F = ma."],
+["For a fixed mass, doubling the net force:",["Doubles the acceleration","Halves the acceleration","Leaves acceleration unchanged","Quadruples it"],"a ∝ F."],
+["For a fixed net force, doubling the mass:",["Halves the acceleration","Doubles the acceleration","Leaves it unchanged","Quadruples it"],"a ∝ 1/m."],
+["Ideally, the F–a graph is:",["A straight line through the origin","A horizontal line","A parabola","A vertical line"],"F = ma with no offset."],
+["Why is the force sensor zeroed before attaching the string?",["To remove any offset so it reads only the applied force","To increase its range","To calibrate the velocity","To set the mass"],"An offset would shift every reading."],
+["The force mean and the velocity fit are taken over the same highlighted interval because:",["F and a must describe the same part of the motion","It is faster","Capstone requires it","The force is constant everywhere"],"Pairing F and a from different moments breaks F = ma."],
+["One newton gives a 1 kg mass an acceleration of:",["1 m/s²","9.81 m/s²","0.1 m/s²","10 m/s²"],"Definition of the newton."],
+["With the same hanging mass, adding the 250 g bar makes the acceleration:",["Smaller","Larger","Unchanged","Zero"],"Same force, more mass."],
+["The units of the slope of the velocity–time graph are:",["m/s²","m/s","N","kg"],"(m/s)/s."],
+["The 'Data Summary' tool is used to:",["Switch between and rename the recorded runs","Fit a line","Compute the mean","Zero the sensor"],"It lists every run."],
+["For the cart and hanger with no friction, the acceleration is:",["a = m_h g/(M + m_h)","a = m_h g/M","a = g","a = M g/m_h"],"Both masses accelerate together."],
+["The force sensor in this setup measures:",["The string tension pulling the cart","The weight of the cart","The normal force","The friction alone"],"It sits between cart and string."]],
+5:[
+["The SI unit of k is:",["N/m","N","m/N","J"],"Force per elongation."],
+["At equilibrium with mass m hanging:",["mg = kΔℓ","mg = −kΔℓ²","k = mg Δℓ","mg = 0"],"Weight balanced by spring force."],
+["Below the elastic limit, doubling the hanging mass:",["Doubles the elongation","Quadruples the elongation","Halves it","Does not change it"],"Δℓ ∝ F."],
+["The elastic potential energy of a spring stretched by x is:",["½kx²","kx","½kx","kx²"],"Area under F–x."],
+["Does the period of a vertical spring–mass system depend on g?",["No","Yes, T ∝ 1/√g","Yes, T ∝ g","Only for heavy masses"],"T = 2π√(m/k)."],
+["Frequency and period are related by:",["f = 1/T","f = T","f = 2πT","f = T²"],"Cycles per second."],
+["The mass of the spring itself makes the measured period:",["Slightly longer than 2π√(m/k)","Shorter","Exactly the same","Zero"],"Part of the spring moves too."],
+["During the oscillation, the speed of the mass is greatest:",["At the equilibrium position","At the crest","At the trough","Nowhere: it is constant"],"KE maximum at equilibrium."],
+["At a crest or trough of the position graph, the velocity is:",["Zero","Maximum","Equal to the amplitude","Negative"],"Turning points."],
+["The motion sensor in Part B measures:",["The distance to the hanging mass over time","The spring force","The mass","The spring constant"],"Position–time data for the period."],
+["The k from the F–Δℓ graph is treated as experimental because:",["Many manual steps add random errors","It is calculated, not measured","The spring is ideal","Capstone rounds it"],"Every added mass is a human intervention."],
+["Doubling k with the same mass changes the period by a factor of:",["1/√2","2","1/2","√2"],"T ∝ 1/√k."]],
+6:[
+["Newton's first law is also called:",["The law of inertia","The law of action and reaction","The law of gravitation","Hooke's law"],"Objects keep their state of motion."],
+["An object at rest with zero net force will:",["Stay at rest","Start moving","Accelerate slowly","Spin"],"Zero net force ⇒ no change in velocity."],
+["The kinetic friction force on the moving car points:",["Opposite to the car's motion","In the direction of motion","Upward","Downward"],"Friction opposes sliding."],
+["The kinetic friction force is given by:",["f_k = μ_k N","f_k = μ_k / N","f_k = N","f_k = μ_k M"],"Proportional to the normal force."],
+["The derivation of μ_k = m/M assumes:",["Massless, inextensible ropes and frictionless pulleys","A heavy rope","An inclined track","No normal force"],"Stated in the manual."],
+["At constant velocity, the rope tensions are:",["T_L = m_h g and T_R = (m_h + m)g","T_L = T_R = 0","T_L = Mg","T_R = mg only"],"Hanging masses also move at constant velocity."],
+["If the extra mass m is too large, the car will:",["Accelerate toward the heavier side","Move at constant velocity","Stop","Move backward"],"mg exceeds friction."],
+["Typically, compared with static friction, kinetic friction is:",["Smaller","Larger","Equal","Zero"],"μ_k < μ_s."],
+["On the velocity–time graph, constant velocity appears as:",["A horizontal line","A line through the origin","A curve","A vertical line"],"Zero slope."],
+["The experimental friction force is taken from the force data using:",["Display statistics → Mean over the highlighted region","Linear fit slope","Area","Delta"],"Manual analysis step 5."],
+["Percentage error here compares:",["μ_k,exp with the reference μ_k,ref","Two masses","Velocity with force","M with m"],"Reference = m/M."],
+["Why let the car run until it reaches the end-stop?",["To get a long stretch of constant-velocity data","To increase friction","To calibrate the sensor","To stop the pulley"],"More data ⇒ a better mean."]],
+7:[
+["The unit of linear momentum is:",["kg·m/s","kg·m/s²","N/m","J"],"p = mv."],
+["Momentum is:",["A vector, so its sign shows direction","A scalar","Always positive","Unitless"],"Direction matters in collisions."],
+["Kinetic energy is:",["A scalar that is never negative","A vector","Negative when moving left","Conserved in every collision"],"½mv² ≥ 0."],
+["In an isolated system, total momentum is conserved in:",["Every type of collision","Only elastic collisions","Only inelastic collisions","No collision"],"Only KE depends on the type."],
+["Equal masses, blue at rest, perfectly inelastic: the common final velocity is:",["Half of red's initial velocity","Equal to red's initial velocity","Zero","Twice red's"],"m v = 2m v_f."],
+["In that same case, the fraction of KE kept is:",["50 %","100 %","25 %","0 %"],"½(2m)(v/2)² / ½mv² = ½."],
+["Impulse equals:",["The change in momentum","The change in kinetic energy","Force × distance","Mass × acceleration"],"J = Δp = F Δt."],
+["During the collision, the forces on the two cars are:",["Equal in size and opposite in direction","Equal and in the same direction","Different in size","Zero"],"Newton's 3rd law."],
+["In the Calculator, the blue car's mass with the bar is entered as:",["m_b + 0.250 kg","m_b − 0.250 kg","0.250 kg only","2 m_b"],"mb,bar = mb + 0.250."],
+["An inelastic (but not perfectly inelastic) collision is one in which:",["Momentum is conserved, KE decreases, and the objects separate","KE is conserved","The objects stick","Momentum is lost"],"Between elastic and perfectly inelastic."],
+["Equal masses, perfectly inelastic: what do the velocity graphs show after the collision?",["Both cars with the same velocity","Red stopped, blue moving","Red reversed","Both stopped"],"They move as one."],
+["The track should be level so that:",["Gravity does not act as an external force along the track","Friction is larger","The carts go faster","Momentum doubles"],"A tilt adds an external force."]],
+8:[
+["The moment of inertia depends on:",["The mass and how it is distributed about the axis","Only the mass","Only the angular velocity","Only the radius"],"Mass far from the axis contributes more."],
+["The moment of inertia of a solid disk about its centre is:",["½ m r²","m r²","⅓ m r²","2 m r²"],"Formula (8.5)."],
+["The SI unit of moment of inertia is:",["kg·m²","kg·m","kg/m²","N·m"],"Mass × distance²."],
+["Angular velocity is measured in:",["rad/s","m/s","rad/s²","Hz·m"],"Rotary motion sensor output."],
+["Rotational kinetic energy is:",["½Iω²","Iω","½mv","Iω²"],"Rotational analogue of ½mv²."],
+["The radii of the disk and ring are measured with:",["Vernier calipers","A ruler only","The rotary sensor","The balance"],"Calipers are in the equipment list."],
+["The rotary motion sensor measures:",["Angular position and angular velocity of the disk","The mass of the ring","The torque","Linear velocity of the ring"],"Its axle turns with the disk."],
+["If the moment of inertia doubles with no external torque, ω:",["Halves","Doubles","Stays the same","Quadruples"],"Iω = constant."],
+["The rotational analogue of mass is:",["Moment of inertia","Torque","Angular velocity","Angular momentum"],"I appears where m does in linear formulas."],
+["The rotational analogue of force is:",["Torque","Moment of inertia","Angular momentum","Angular velocity"],"τ = Iα."],
+["Percentage difference (not error) is used to compare L_i and L_f because:",["Both are measured values with no accepted value","L_i is exact","L_f is theoretical","They have different units"],"% difference compares two experimental results."],
+["Which tool reads ω just before and just after contact?",["Coordinate tool placed on single data points","Linear fit","Area tool","Statistics → Mean over the whole run"],"Manual steps 1–2 of the analysis."]]};
+for(const k in C2)C[k].push(...C2[k]);
+
+/* ---------- stimulus generators ---------- */
+const P=(name,unit,x,y,o={})=>({name,unit,x,y,sc:!!o.sc});
+
+function gen1(R){
+  const dt=0.05,a=R.u(0.2,0.34),t0=rd(R.u(1.6,2.2),2),L=R.u(0.75,0.95),T=Math.sqrt(2*L/a),te=t0+T;
+  const t=ts(0,te+2,dt),X=[],V=[],A=[];
+  for(const s of t){let x=0,v=0,ac=0;if(s>=t0&&s<te){const u=s-t0;x=.5*a*u*u;v=a*u;ac=a}else if(s>=te)x=L;
+    X.push(x+R.g(.0008));V.push(v+R.g(.003));A.push(ac+R.g(.012))}
+  const ie=t.findIndex(s=>s>=te);A[ie]-=1.3;if(A[ie+1]!==undefined)A[ie+1]+=.45;
+  const q=v=>rd(Math.round(v/dt)*dt,2),t1=q(t0+.22*T),t2=q(t0+.85*T),tm=q((t1+t2)/2);
+  const I=span(t,t1,t2),tt=pick(t,I),i1=near(t,t1),i2=near(t,t2);
+  const dx=X[i2]-X[i1],fx=fit(tt,pick(X,I)).m,fv=fit(tt,pick(V,I)).m,arV=trapz(tt,pick(V,I)),arA=trapz(tt,pick(A,I)),mA=mean(pick(A,I)),vt=a*(tm-t0);
+  const fvr=fit(tt,pick(V,I)).r,pdA=Math.abs(arV-dx)/((arV+dx)/2)*100,Lr=mean(X.slice(ie+3)),dvd=(V[i2]-V[i1])/(t2-t1),xp=.5*fv*(t2-t0)**2;
+  return[{title:"Fan cart: position, velocity and acceleration",intro:`A smart fan cart starts from rest and is pushed by constant fan thrust until it hits the end-stop. The three plots share one time axis.`,
+    given:[`Sample rate 20 Hz`,`Interval of interest: t = ${t1.toFixed(2)} s to ${t2.toFixed(2)} s`],xl:"Time",xu:"s",
+    plots:[P("Position","m",t,X),P("Velocity","m/s",t,V),P("Acceleration","m/s²",t,A)],
+    qs:[num(`Use the Delta tool on the position graph: what is the displacement Δx between t = ${t1.toFixed(2)} s and t = ${t2.toFixed(2)} s?`,dx,"m",{rel:.03,hint:"Coordinates → place a point at t₁, switch to Delta and click t₂.",sol:`Δx = x(${t2.toFixed(2)}) − x(${t1.toFixed(2)}) = ${fmt(X[i2])} − ${fmt(X[i1])} = ${fmt(dx)} m.`}),
+     num(`Highlight ${t1.toFixed(2)}–${t2.toFixed(2)} s on the position graph and apply a linear fit. What is the average velocity over the interval?`,fx,"m/s",{rel:.04,hint:"Highlight → read slope m for Position.",sol:`Slope of the linear fit = ${fmt(fx)} m/s. Check: Δx/Δt = ${fmt(dx)}/${fmt(t2-t1)} = ${fmt(dx/(t2-t1))} m/s.`}),
+     num(`Use the Tangent tool on the position graph at t = ${tm.toFixed(2)} s. What is the instantaneous velocity there?`,vt,"m/s",{rel:.07,hint:"Tangent → click the position curve at that time. You can also read the velocity plot at the same instant.",sol:`Tangent slope ≈ ${fmt(vt)} m/s; the velocity graph at t = ${tm.toFixed(2)} s reads ≈ ${fmt(V[near(t,tm)])} m/s.`}),
+     mc(`The average velocity from the linear fit is closest to which reading on the velocity graph?`,[`The velocity at the midpoint time, t = ${tm.toFixed(2)} s`,`The velocity at t = ${t1.toFixed(2)} s`,`The velocity at t = ${t2.toFixed(2)} s`,`The area under the velocity graph`],`With constant acceleration, v rises linearly, so the average over an interval equals the value at the interval's midpoint: ≈ ${fmt(V[near(t,tm)])} m/s vs fit ${fmt(fx)} m/s.`),
+     num(`Highlight the same interval on the velocity graph. What is the average acceleration (slope of the linear fit)?`,fv,"m/s²",{rel:.04,hint:"Highlight → slope m for Velocity.",sol:`Slope of v–t fit = ${fmt(fv)} m/s².`}),
+     num(`Read the area under the velocity graph over the highlighted interval. What does it give, in metres?`,arV,"m",{rel:.04,hint:"Highlight → Area for Velocity.",sol:`Area = ∫v dt = ${fmt(arV)} m, which matches Δx = ${fmt(dx)} m (the displacement).`}),
+     num(`Read the area under the acceleration graph over the same interval. What change in velocity does it give?`,arA,"m/s",{rel:.06,hint:"Highlight → Area for Acceleration.",sol:`∫a dt = Δv = ${fmt(arA)} m/s. Compare with v(t₂) − v(t₁) = ${fmt(V[i2]-V[i1])} m/s.`}),
+     num(`What is the mean acceleration over the highlighted interval?`,mA,"m/s²",{rel:.04,hint:"Highlight → Mean for Acceleration.",sol:`Mean = ${fmt(mA)} m/s². Area ÷ Δt = ${fmt(arA)}/${fmt(t2-t1)} = ${fmt(arA/(t2-t1))} m/s² gives the same value.`}),
+     num(`At what time does the cart hit the end-stop?`,t[ie],"s",{rel:0,abs:.1,hint:"Look for where velocity drops to zero and the acceleration spikes.",sol:`The velocity collapses and the acceleration spikes at t ≈ ${t[ie].toFixed(2)} s.`})
+,mc(`What are the units of the slope of the linear fit on the position graph?`,["m/s","m/s²","m","s"],"Slope = Δx/Δt, metres per second.")
+,num(`Read the velocity at t = ${t1.toFixed(2)} s with the coordinate tool.`,V[i1],"m/s",{rel:.04,abs:.006,sol:`v = ${fmt(V[i1])} m/s.`})
+,num(`Read the velocity at t = ${t2.toFixed(2)} s.`,V[i2],"m/s",{rel:.03,sol:`v = ${fmt(V[i2])} m/s.`})
+,num(`Use the Delta tool on the velocity graph from ${t1.toFixed(2)} s to ${t2.toFixed(2)} s. What is Δv/Δt?`,dvd,"m/s²",{rel:.05,sol:`(${fmt(V[i2])} − ${fmt(V[i1])})/${fmt(t2-t1)} = ${fmt(dvd)} m/s², close to the fit slope ${fmt(fv)} m/s².`})
+,num(`Use the Tangent tool on the velocity graph at t = ${tm.toFixed(2)} s. What is the instantaneous acceleration?`,a,"m/s²",{rel:.09,sol:`The tangent slope ≈ ${fmt(a)} m/s², the same as the average because a is constant.`})
+,num(`Read the position at t = ${t2.toFixed(2)} s.`,X[i2],"m",{rel:.03,sol:`x = ${fmt(X[i2])} m.`})
+,num(`At what time does the fan start moving the cart (velocity first rises above zero)?`,t0,"s",{rel:0,abs:.1,sol:`The velocity leaves zero at about t₀ = ${t0.toFixed(2)} s.`})
+,num(`With that start time and the acceleration from the v–t fit, predict the position at t = ${t2.toFixed(2)} s using x = ½a(t − t₀)².`,xp,"m",{rel:.07,sol:`½ × ${fmt(fv)} × (${t2.toFixed(2)} − ${t0.toFixed(2)})² = ${fmt(xp)} m vs read ${fmt(X[i2])} m.`})
+,num(`Percentage difference between the area under the v–t graph and Δx from the Delta tool (same interval)?`,pdA,"%",{rel:0,abs:1.5,sol:`|${fmt(arV)} − ${fmt(dx)}| / average × 100 = ${fmt(pdA,3)} %. Both measure the displacement.`})
+,num(`What is the highest velocity reached just before the cart hits the end-stop?`,V[ie-1],"m/s",{rel:.03,sol:`The last point before the drop: ${fmt(V[ie-1])} m/s at t = ${t[ie-1].toFixed(2)} s.`})
+,num(`How far does the cart travel in total (the final flat value of position)?`,Lr,"m",{rel:.02,sol:`Position levels off at ≈ ${fmt(Lr)} m.`})
+,mc(`The linear fit on the velocity graph over the interval has r ≈ ${fvr.toFixed(3)}. This tells you:`,["The v–t data are almost perfectly linear, so the acceleration is constant","The velocity is constant","The cart is at rest","The fit is meaningless"],"r close to 1 means a straight line fits: constant slope = constant acceleration.")]}];
+}
+
+function gen2(R){
+  const L=rd(R.u(.28,.4),3),m=rd(R.u(.12,.2),4),deg=rd(R.u(35,55),1),th0=deg*Math.PI/180,b=R.u(.008,.015),tr=rd(R.u(2.6,3.2),2),dt=.04;
+  const t=ts(0,tr+7,dt),TH=[],W=[];let th=th0,w=0,st=tr;const h=.001,f=(a,c)=>[c,-(G0/L)*Math.sin(a)-b*c];
+  for(const s of t){if(s<tr){TH.push(th0);W.push(0);continue}
+    while(st<s-1e-9){const k=Math.min(h,s-st),k1=f(th,w),k2=f(th+k/2*k1[0],w+k/2*k1[1]),k3=f(th+k/2*k2[0],w+k/2*k2[1]),k4=f(th+k*k3[0],w+k*k3[1]);
+      th+=k/6*(k1[0]+2*k2[0]+2*k3[0]+k4[0]);w+=k/6*(k1[1]+2*k2[1]+2*k3[1]+k4[1]);st+=k}TH.push(th);W.push(w)}
+  const AN=[],KE=[],U=[],E=[];
+  TH.forEach((a,i)=>{const ad=a*180/Math.PI+R.g(.08),v=L*W[i]+R.g(.004),hh=L*(1-Math.cos(ad*Math.PI/180));AN.push(ad);KE.push(.5*m*v*v);U.push(m*G0*hh);E.push(KE[i]+U[i])});
+  const c=crests(t,TH,tr+.2),Tm=(t[c[4]]-t[c[0]])/4,T0=2*Math.PI*Math.sqrt(L/G0);
+  const iT=c[1];let iB=iT;for(let i=c[1];i<c[2];i++)if(Math.abs(TH[i])<Math.abs(TH[iB]))iB=i;
+  const iR=near(t,tr-.5),hT=L*(1-Math.cos(AN[iT]*Math.PI/180)),vB=Math.sqrt(2*KE[iB]/m),vmax=Math.sqrt(2*U[iR]/m),loss=(E[c[0]]-E[c[4]])/E[c[0]]*100;
+  const iM=Math.round((iT+iB)/2),vM=Math.sqrt(2*KE[iM]/m),hM=L*(1-Math.cos(AN[iM]*Math.PI/180)),Umax=m*G0*L*(1-Math.cos(th0)),gT=4*Math.PI**2*L/Tm**2,ck=crests(t,KE.map((_,i)=>.5*W[i]*W[i]),tr+.2);
+  return[{title:"Pendulum: angle and energy plots",intro:"The pendulum is held at its release angle, then let go. The top plot is the angle; the lower three are the kinetic, potential and total energy from the Calculator.",
+    given:[`θ release = ${deg}°`,`L = ${(L*100).toFixed(1)} cm`,`m = ${(m*1000).toFixed(1)} g`,`g = 9.81 m/s²`],xl:"Time",xu:"s",
+    plots:[P("Angle","°",t,AN),P("KE","J",t,KE),P("U","J",t,U),P("E_tot","J",t,E)],
+    qs:[num(`Find the period: use the Delta tool from the 1st crest of the angle graph after release to the 5th crest, then divide by 4.`,Tm,"s",{rel:.025,hint:"Coordinates on a crest → Delta to the crest four oscillations later.",sol:`Δt = ${fmt(t[c[4]])} − ${fmt(t[c[0]])} = ${fmt(t[c[4]]-t[c[0]])} s ⇒ T = ${fmt(Tm)} s.`}),
+     num(`Calculate the small-angle period 2π√(L/g) for this pendulum.`,T0,"s",{rel:.01,sol:`T₀ = 2π√(${L}/9.81) = ${fmt(T0)} s. The measured period is slightly longer because the amplitude is large.`}),
+     num(`Percentage error of the measured period relative to 2π√(L/g)?`,Math.abs(Tm-T0)/T0*100,"%",{rel:0,abs:1,sol:`|${fmt(Tm)} − ${fmt(T0)}| / ${fmt(T0)} × 100 = ${fmt(Math.abs(Tm-T0)/T0*100,3)} %.`}),
+     num(`Read the angle at t = ${t[iT].toFixed(2)} s. What is the height of the bob above its lowest point?`,hT,"m",{rel:.03,abs:.0005,hint:"Coordinates on the angle plot, then h = L(1 − cos θ) with L in metres.",sol:`θ = ${fmt(AN[iT])}° ⇒ h = ${L}(1 − cos ${fmt(AN[iT])}°) = ${fmt(hT)} m. U there = ${fmt(U[iT])} J ≈ mgh.`}),
+     mc(`At t = ${t[iT].toFixed(2)} s, which set of readings do you see?`,["Angle at an extreme, KE ≈ 0, U at a maximum","Angle ≈ 0, KE at a maximum, U ≈ 0","All three energies at a maximum","Angle ≈ 0 and U at a maximum"],`That instant is a turning point (crest): the bob momentarily stops, so KE ≈ ${fmt(KE[iT])} J and U ≈ ${fmt(U[iT])} J.`),
+     num(`Read KE at t = ${t[iB].toFixed(2)} s (bob near the lowest point). What is the speed of the bob?`,vB,"m/s",{rel:.03,hint:"v = √(2KE/m), mass in kg.",sol:`KE = ${fmt(KE[iB])} J ⇒ v = √(2×${fmt(KE[iB])}/${m}) = ${fmt(vB)} m/s.`}),
+     num(`Read U at t = ${t[iR].toFixed(2)} s (before release). Assuming no losses, what maximum speed would the bob reach?`,vmax,"m/s",{rel:.03,sol:`U = ${fmt(U[iR])} J = ½mv² ⇒ v = √(2U/m) = ${fmt(vmax)} m/s.`}),
+     num(`Read E_tot at the 1st crest (t = ${t[c[0]].toFixed(2)} s) and the 5th crest (t = ${t[c[4]].toFixed(2)} s). Taking the earlier reading as reference, what percentage of mechanical energy is lost?`,loss,"%",{rel:0,abs:.8,sol:`(${fmt(E[c[0]])} − ${fmt(E[c[4]])}) / ${fmt(E[c[0]])} × 100 = ${fmt(loss,3)} %. The loss comes from friction at the pivot and air resistance.`})
+,num(`Read the angle before release. What is the release amplitude?`,AN[iR],"°",{rel:.02,sol:`θ ≈ ${fmt(AN[iR])}°.`})
+,num(`Predict the maximum potential energy mgL(1 − cos θ₀).`,Umax,"J",{rel:.03,sol:`${m}×9.81×${L}×(1 − cos ${deg}°) = ${fmt(Umax)} J; the U graph before release reads ${fmt(U[iR])} J.`})
+,num(`What is the frequency of the pendulum (f = 1/T, with your measured period)?`,1/Tm,"Hz",{rel:.03,sol:`f = 1/${fmt(Tm)} = ${fmt(1/Tm)} Hz.`})
+,num(`What is the angular frequency 2π/T?`,2*Math.PI/Tm,"rad/s",{rel:.03,sol:`2π/${fmt(Tm)} = ${fmt(2*Math.PI/Tm)} rad/s.`})
+,num(`Use the Delta tool between two successive peaks of the KE graph. What is the time between them?`,Tm/2,"s",{rel:.05,sol:`≈ T/2 = ${fmt(Tm/2)} s: KE peaks twice per period.`})
+,num(`Read E_tot at t = ${t[iB].toFixed(2)} s.`,E[iB],"J",{rel:.03,sol:`E_tot = ${fmt(E[iB])} J.`})
+,num(`At t = ${t[iB].toFixed(2)} s, what percentage of E_tot is kinetic?`,KE[iB]/E[iB]*100,"%",{rel:0,abs:3,sol:`${fmt(KE[iB])}/${fmt(E[iB])} × 100 = ${fmt(KE[iB]/E[iB]*100,3)} %. Near the bottom almost all energy is kinetic.`})
+,num(`Read KE at t = ${t[iM].toFixed(2)} s (between a turning point and the bottom). What is the speed there?`,vM,"m/s",{rel:.04,sol:`v = √(2×${fmt(KE[iM])}/${m}) = ${fmt(vM)} m/s.`})
+,num(`Read the angle at t = ${t[iM].toFixed(2)} s. What is the height of the bob there?`,hM,"m",{rel:.04,abs:.0005,sol:`θ = ${fmt(AN[iM])}° ⇒ h = ${L}(1 − cos θ) = ${fmt(hM)} m.`})
+,num(`Rearrange T = 2π√(L/g) to find g from your measured period.`,gT,"m/s²",{rel:.03,sol:`g = 4π²L/T² = 4π²×${L}/${fmt(Tm)}² = ${fmt(gT)} m/s² (lower than 9.81 because the large amplitude lengthens T).`})
+,num(`Percentage error of that g relative to 9.81 m/s²?`,Math.abs(gT-G0)/G0*100,"%",{rel:0,abs:2,sol:`|${fmt(gT)} − 9.81|/9.81 × 100 = ${fmt(Math.abs(gT-G0)/G0*100,3)} %.`})
+,mc(`The KE graph reaches its peaks at the instants when the angle graph:`,["Crosses zero","Is at a crest","Is at a trough","Is at a crest or a trough"],"KE is maximum at the lowest point, θ = 0.")
+,mc(`At some instant the angle reading is negative. The potential energy reading at that instant is:`,["Positive (or zero), since h = L(1 − cos θ) ≥ 0","Negative","Always zero","Equal to the kinetic energy"],"cos θ is the same for ±θ, so U depends only on |θ|.")]}];
+}
+
+function gen3(R){
+  const m=rd(R.u(.045,.06),4),h0=R.u(.45,.65),e=R.u(.62,.82),t0=rd(R.u(.4,.55),3),dt=1/30;
+  const v0=Math.sqrt(2*G0*h0),ti1=t0+v0/G0,u1=e*v0,ti2=ti1+2*u1/G0,u2=e*u1,ti3=ti2+2*u2/G0,u3=e*u2;
+  const S=s=>{if(s<t0)return[h0,0];if(s<ti1){const q=s-t0;return[h0-.5*G0*q*q,-G0*q]}
+    const [tb,u]=s<ti2?[ti1,u1]:s<ti3?[ti2,u2]:[ti3,u3];const q=s-tb;return[Math.max(0,u*q-.5*G0*q*q),u-G0*q]};
+  const t=ts(rd(t0-.35,3),ti3+.25,dt),Y=[],KE=[],PE=[],E=[];
+  for(const s of t){const[y,v]=S(s),yy=y+R.g(.0015),vv=v+R.g(.02);Y.push(yy);KE.push(.5*m*vv*vv);PE.push(m*G0*yy);E.push(KE.at(-1)+PE.at(-1))}
+  const iR=near(t,t0-.15),ib=t.findLastIndex(s=>s<ti1),ia=ib+1;
+  const I1=span(t,ti1,ti2),ih=I1.reduce((p,i)=>Y[i]>Y[p]?i:p,I1[0]),h1=Y[ih],eh=Math.sqrt(h1/Y[iR]),ek=Math.sqrt(KE[ia]/KE[ib]);
+  const Eb=mean(pick(E,span(t,t0+.05,ti1-.04))),Ea=mean(pick(E,span(t,ti1+.04,ti2-.04))),lost=(1-Ea/Eb)*100,mm=PE[iR]/(G0*Y[iR]),dT=ti2-ti1,hdt=G0*(dT/2)**2/2;
+  const v0r=Math.sqrt(2*KE[ib]/mm),fall=Math.sqrt(2*Y[iR]/G0),I2=span(t,ti2,ti3),ih2=I2.reduce((p,i)=>Y[i]>Y[p]?i:p,I2[0]),h2=Y[ih2],e2=Math.sqrt(h2/h1),dT2=ti3-ti2;
+  return[{title:"Bouncing ball: video-tracked energy plots",intro:"A ball is dropped from rest and tracked frame by frame (30 fps) for two rebounds. The origin is on the floor. KE, PE and E_tot come from the Calculator.",
+    given:[`Video frame rate 30 fps`,`Mass shown in the Calculator: hidden, find it in Q1`,`g = 9.81 m/s²`],xl:"Time",xu:"s",
+    plots:[P("y-position","m",t,Y),P("KE","J",t,KE),P("PE","J",t,PE),P("E_tot","J",t,E)],
+    qs:[num(`Read y and PE at t = ${t[iR].toFixed(3)} s (before release). What is the mass of the ball?`,mm,"kg",{rel:.03,hint:"PE = mgy.",sol:`m = PE/(g·y) = ${fmt(PE[iR])}/(9.81×${fmt(Y[iR])}) = ${fmt(mm)} kg.`}),
+     num(`What is the maximum height reached after the first bounce?`,h1,"m",{rel:.03,hint:"Coordinates on the top of the first rebound arc of y-position.",sol:`Peak of the first rebound: y ≈ ${fmt(h1)} m at t ≈ ${fmt(t[ih])} s.`}),
+     num(`Using the release height (y at t = ${t[iR].toFixed(3)} s) and the first rebound height, find the coefficient of restitution.`,eh,"",{rel:.03,sol:`e = √(h₁/h₀) = √(${fmt(h1)}/${fmt(Y[iR])}) = ${fmt(eh,3)}.`}),
+     num(`Using KE at the last point before the first impact and the first point after it, find the coefficient of restitution.`,ek,"",{rel:.05,hint:`The first impact is near t = ${ti1.toFixed(2)} s, where y reaches zero.`,sol:`e = √(KE_after/KE_before) = √(${fmt(KE[ia])}/${fmt(KE[ib])}) = ${fmt(ek,3)} (points at t = ${t[ib].toFixed(3)} s and ${t[ia].toFixed(3)} s).`}),
+     num(`Highlight the flat part of E_tot before the first impact and after it (until the second impact) and compare the means. What percentage of mechanical energy is lost at the first impact?`,lost,"%",{rel:0,abs:3,hint:"Highlight → Mean for E_tot, once on each plateau.",sol:`Mean before ≈ ${fmt(Eb)} J, after ≈ ${fmt(Ea)} J ⇒ loss = (1 − ${fmt(Ea)}/${fmt(Eb)}) × 100 = ${fmt(lost,3)} %. Theory: 1 − e² ≈ ${fmt((1-eh*eh)*100,3)} %.`}),
+     num(`Use the Delta tool between the first and second impacts (where y returns to zero). What is the time of flight of the first rebound?`,dT,"s",{rel:0,abs:.045,sol:`Δt ≈ ${fmt(dT)} s (impacts at about ${ti1.toFixed(3)} s and ${ti2.toFixed(3)} s).`}),
+     num(`From that time of flight alone, predict the rebound height (h = ½g(Δt/2)²).`,hdt,"m",{rel:.08,sol:`h = ½ × 9.81 × (${fmt(dT)}/2)² = ${fmt(hdt)} m, close to the measured ${fmt(h1)} m.`}),
+     mc(`At each impact, the E_tot plot:`,["Drops suddenly to a lower plateau","Rises to a higher plateau","Stays exactly the same","Goes to zero and stays there"],"Part of the mechanical energy turns into heat, sound and deformation at each impact; the total energy of ball + surroundings is still conserved.")
+,num(`What is the release height (y before release)?`,Y[iR],"m",{rel:.02,sol:`h₀ = ${fmt(Y[iR])} m.`})
+,num(`At what time does the ball first hit the floor (y reaches zero)?`,ti1,"s",{rel:0,abs:.04,sol:`First impact ≈ ${ti1.toFixed(3)} s.`})
+,num(`Predict the fall time from rest, t = √(2h₀/g).`,fall,"s",{rel:.03,sol:`√(2×${fmt(Y[iR])}/9.81) = ${fmt(fall)} s.`})
+,num(`Using your mass and KE at the last point before the first impact, what is the ball's speed there?`,v0r,"m/s",{rel:.05,sol:`v = √(2×${fmt(KE[ib])}/${fmt(mm)}) = ${fmt(v0r)} m/s.`})
+,num(`Predict the impact speed from the release height, v = √(2gh₀).`,Math.sqrt(2*G0*Y[iR]),"m/s",{rel:.03,sol:`√(2×9.81×${fmt(Y[iR])}) = ${fmt(Math.sqrt(2*G0*Y[iR]))} m/s (slightly above the last-frame reading, which is taken just before the impact).`})
+,num(`What is the maximum height after the second bounce?`,h2,"m",{rel:.05,sol:`Peak of the second rebound ≈ ${fmt(h2)} m.`})
+,num(`Find e for the second bounce from h₂/h₁.`,e2,"",{rel:.05,sol:`√(${fmt(h2)}/${fmt(h1)}) = ${fmt(e2,3)}.`})
+,num(`Using e from the first bounce (heights), predict the second rebound height h₂ = e²h₁.`,eh*eh*h1,"m",{rel:.08,sol:`${fmt(eh,3)}² × ${fmt(h1)} = ${fmt(eh*eh*h1)} m vs read ${fmt(h2)} m.`})
+,num(`Read PE at the top of the first rebound.`,PE[ih],"J",{rel:.03,sol:`PE = ${fmt(PE[ih])} J.`})
+,num(`What percentage of the initial PE is recovered at the top of the first rebound?`,PE[ih]/PE[iR]*100,"%",{rel:0,abs:2.5,sol:`${fmt(PE[ih])}/${fmt(PE[iR])} × 100 = ${fmt(PE[ih]/PE[iR]*100,3)} % ≈ e² × 100.`})
+,num(`Use Delta between the second and third impacts. What is the time of flight of the second rebound?`,dT2,"s",{rel:0,abs:.045,sol:`≈ ${fmt(dT2)} s.`})
+,mc(`The ratio of the second flight time to the first flight time is approximately:`,["e","e²","1","1/e"],`Flight time ∝ launch speed, so the ratio is e: ${fmt(dT2/dT,3)}.`)
+,mc(`The KE plot rises during each fall and then drops sharply. The sharp drop happens:`,["At the impact, when the ball's speed suddenly falls","At the top of each arc","While the ball is in free fall","Only at the end of the video"],"Speed (and KE) collapses as the ball deforms against the floor, then the ball leaves with a smaller speed.")]}];
+}
+
+function gen4(R){
+  const M=rd(R.u(.245,.27),4),mh=R.pick([.02,.03,.04,.05]),fr=R.u(.004,.01),a=(mh*G0-fr)/(M+mh),dt=.04,t0=rd(R.u(1,1.5),2),T=Math.sqrt(1.8/a),te=t0+T;
+  const t=ts(0,te+1.2,dt),V=[],F=[];
+  for(const s of t){if(s<t0){V.push(R.g(.002));F.push(mh*G0+R.g(.01))}else if(s<te){V.push(a*(s-t0)+R.g(.003));F.push(M*a+fr+R.g(.012))}else{V.push(R.g(.002));F.push(mh*G0+R.g(.01))}}
+  const ie=t.findIndex(s=>s>=te);V[ie]=a*T*.3;F[ie]+=1.1;
+  const q=v=>rd(Math.round(v/dt)*dt,2),t1=q(t0+.12*T),t2=q(t0+.85*T),I=span(t,t1,t2),aa=fit(pick(t,I),pick(V,I)).m,fm=mean(pick(F,I)),Me=fm/aa,pe=Math.abs(Me-M)/M*100;
+  const ms=[.01,.02,.03,.04,.05],A1=[],F1=[],A2=[],F2=[];
+  for(const h of ms){let x=(h*G0-fr)/(M+h)+R.g(.006);A1.push(x);F1.push(M*x+fr+R.g(.003));x=(h*G0-fr)/(M+.25+h)+R.g(.006);A2.push(x);F2.push((M+.25)*x+fr+R.g(.003))}
+  const o1=A1.map((_,i)=>i).sort((i,j)=>A1[i]-A1[j]),o2=A2.map((_,i)=>i).sort((i,j)=>A2[i]-A2[j]);
+  const a1=o1.map(i=>A1[i]),f1=o1.map(i=>F1[i]),a2=o2.map(i=>A2[i]),f2=o2.map(i=>F2[i]),s1=fit(a1,f1),s2=fit(a2,f2),dm=s2.m-s1.m;
+  const Fh=mean(pick(F,span(t,.2,t0-.2))),ath=mh*G0/(M+mh),pa=Math.abs(aa-ath)/ath*100,vmx=V[ie-1],Id4=span(t,t0,t[ie-1]),dist=trapz(pick(t,Id4),pick(V,Id4));
+  return[{title:"One run: velocity and force on the cart",intro:`The cart (with force sensor) is pulled by a ${mh*1000} g hanger over a pulley. It is held, released, and stops at the end-stop.`,
+    given:[`Cart mass (balance) M = ${(M*1000).toFixed(1)} g`,`Hanging mass = ${mh*1000} g`,`Linear region: t = ${t1.toFixed(2)} s to ${t2.toFixed(2)} s`],xl:"Time",xu:"s",
+    plots:[P("Velocity","m/s",t,V),P("Force","N",t,F)],
+    qs:[num(`Highlight ${t1.toFixed(2)}–${t2.toFixed(2)} s and apply a linear fit to the velocity graph. What is the acceleration?`,aa,"m/s²",{rel:.03,sol:`Slope of v–t = ${fmt(aa)} m/s².`}),
+     num(`Over the same highlighted interval, what is the mean force on the cart?`,fm,"N",{rel:.03,sol:`Mean force = ${fmt(fm)} N.`}),
+     num(`Use F = ma with your two readings: what is the experimental mass of the cart?`,Me,"kg",{rel:.04,sol:`m = F/a = ${fmt(fm)}/${fmt(aa)} = ${fmt(Me)} kg.`}),
+     num(`Percentage error of the experimental mass relative to the balance mass?`,pe,"%",{rel:0,abs:1.5,sol:`|${fmt(Me)} − ${M}| / ${M} × 100 = ${fmt(pe,3)} %. The force sensor also reads the part of the tension that balances friction, so F/a comes out a little high.`}),
+     mc(`Before release the force reading is larger than during the motion. Why?`,["While held, the string tension equals m_h·g; once the hanger accelerates, the tension is less than m_h·g","The cart is heavier before release","Friction is larger at rest","The sensor drifts with time"],`Held: T = m_h g = ${fmt(mh*G0)} N. Moving: m_h g − T = m_h a, so T ≈ ${fmt(fm)} N.`)
+,num(`At what time is the cart released (velocity starts to rise)?`,t0,"s",{rel:0,abs:.1,sol:`≈ ${t0.toFixed(2)} s.`})
+,num(`Highlight the flat force data before release. What is the mean force while the cart is held?`,Fh,"N",{rel:.03,sol:`≈ ${fmt(Fh)} N, which equals m_h g = ${fmt(mh*G0)} N.`})
+,num(`Theoretical acceleration of the frictionless system, a = m_h g/(M + m_h)?`,ath,"m/s²",{rel:.02,sol:`${mh}×9.81/(${M} + ${mh}) = ${fmt(ath)} m/s².`})
+,num(`Percentage error of your measured acceleration relative to that theoretical value?`,pa,"%",{rel:0,abs:2,sol:`|${fmt(aa)} − ${fmt(ath)}|/${fmt(ath)} × 100 = ${fmt(pa,3)} %. Friction makes the real acceleration lower.`})
+,num(`What is the highest velocity reached before the end-stop?`,vmx,"m/s",{rel:.03,sol:`${fmt(vmx)} m/s.`})
+,num(`Highlight from release to just before the end-stop. What distance does the area under v–t give?`,dist,"m",{rel:.06,sol:`Area ≈ ${fmt(dist)} m.`})
+,mc(`Why is the start of the highlighted region chosen a little after the release, not exactly at it?`,["To exclude the moment of release, when the hand and string jerk spoil the constant acceleration","Because the velocity is negative there","To make the slope larger","Because the force sensor is off then"],"Only the clean straight part of v–t represents constant acceleration.")]},
+   {title:"Five runs: force versus acceleration",intro:"Each point is one run (hanging masses 10–50 g): the mean force against the fitted acceleration. Top: cart alone. Bottom: cart + 250 g bar.",
+    given:[`Cart mass (balance) M = ${(M*1000).toFixed(1)} g`,`Added bar = 250 g`],xl:"Acceleration",xu:"m/s²",
+    plots:[P("f1 (cart)","N",a1,f1,{sc:1}),P("f2 (cart + bar)","N",a2,f2,{sc:1})],
+    qs:[num(`Highlight all five points and fit a line to f1. What experimental mass does the slope give?`,s1.m,"kg",{rel:.03,hint:"Highlight across the whole x range → slope m for f1.",sol:`Slope = ${fmt(s1.m)} kg (balance: ${M} kg).`}),
+     num(`Do the same for f2. What total mass does the slope give?`,s2.m,"kg",{rel:.03,sol:`Slope = ${fmt(s2.m)} kg (expected ≈ ${fmt(M+.25)} kg).`}),
+     num(`From the difference of the two slopes, what is the measured added mass?`,dm,"kg",{rel:.06,sol:`${fmt(s2.m)} − ${fmt(s1.m)} = ${fmt(dm)} kg, vs 0.250 kg.`}),
+     mc(`Both fitted lines have a small positive intercept. The best explanation is:`,["A friction force that must be overcome before the cart accelerates","The mass changes during the run","The acceleration was measured in cm/s²","Newton's second law fails at low force"],`Intercepts ≈ ${fmt(s1.b)} N and ${fmt(s2.b)} N, roughly the friction force.`)
+,num(`What is the intercept b of the f1 fit?`,s1.b,"N",{rel:0,abs:.006,sol:`b ≈ ${fmt(s1.b)} N.`})
+,num(`Percentage error of the f1 slope relative to the balance mass?`,Math.abs(s1.m-M)/M*100,"%",{rel:0,abs:2,sol:`|${fmt(s1.m)} − ${M}|/${M} × 100 = ${fmt(Math.abs(s1.m-M)/M*100,3)} %.`})
+,num(`What is the largest acceleration in data set 1 (use a coordinate on the right-most f1 point)?`,a1.at(-1),"m/s²",{rel:.02,sol:`${fmt(a1.at(-1))} m/s² (the 50 g run).`})
+,num(`What is the ratio of the two slopes, slope₂/slope₁?`,s2.m/s1.m,"",{rel:.04,sol:`${fmt(s2.m)}/${fmt(s1.m)} = ${fmt(s2.m/s1.m,3)} ≈ (M + 0.25)/M = ${fmt((M+.25)/M,3)}.`})]}];
+}
+
+function gen5(R){
+  const k=rd(R.u(9,22),2),ms=[.05,.1,.15,.2,.25,.3],L=[],F=[];
+  ms.forEach((mm,i)=>{let x=mm*G0/k*(1+R.g(.012));if(i===5)x*=1.17;L.push(x);F.push(mm*G0+R.g(.004))});
+  const kf=fit(L.slice(0,5),F.slice(0,5)).m,kall=fit(L,F).m,mo=R.pick([.1,.15,.2]),dl=.12*G0/kf;
+  const sm=R.u(.02,.04),w=Math.sqrt(k/(mo+sm/3)),be=R.u(.03,.08),A=R.u(.025,.04),y0=R.u(.35,.5),ph=R.u(0,6.28),dt=.02,t=ts(0,8,dt),Y=[],Yt=[];
+  for(const s of t){const v=y0+A*Math.exp(-be*s)*Math.cos(w*s+ph);Yt.push(v);Y.push(v+R.g(.0003))}
+  const c=crests(t,Yt,.05),Tm=(t[c[5]]-t[c[0]])/5,Tt=2*Math.PI*Math.sqrt(mo/kf),pd=Math.abs(Tm-Tt)/((Tm+Tt)/2)*100,kT=4*Math.PI**2*mo/Tm**2;
+  const kpd=Math.abs(kf-kall)/((kf+kall)/2)*100,Es=.5*kf*L[4]**2,m10=kf*.1/G0,yeq=mean(Y),A0=Y[c[0]]-yeq,ar=(Y[c[5]]-yeq)/A0*100,vmax=2*Math.PI*A0/Tm;
+  return[{title:"Hooke's law: weight versus elongation",intro:"Masses from 50 g to 300 g were hung on the spring and the elongation measured each time.",
+    given:[`Masses: 50, 100, 150, 200, 250, 300 g`,`F_g = mg, g = 9.81 m/s²`],xl:"Elongation Δℓ",xu:"m",
+    plots:[P("F_g","N",L,F,{sc:1})],
+    qs:[mc(`One point does not follow the straight line. Which, and why?`,["The 300 g point: the spring is stretched past its elastic limit","The 50 g point: the force is too small to measure","The 150 g point: a reading mistake","None: all points are on the line"],`The last point (Δℓ = ${fmt(L[5])} m) lies to the right of the line: too much stretch for its force, the sign of exceeding the elastic limit. Fit with all points gives k = ${fmt(kall)} N/m, which is biased.`),
+     num(`Highlight the first five points only and fit a line. What is the spring constant k?`,kf,"N/m",{rel:.03,hint:"Highlight from Δℓ = 0 to just past the 5th point → slope m.",sol:`Slope = k = ${fmt(kf)} N/m.`}),
+     num(`Using your k, what elongation would a 120 g mass produce?`,dl,"m",{rel:.04,sol:`Δℓ = mg/k = 0.120×9.81/${fmt(kf)} = ${fmt(dl)} m.`})
+,num(`Read the elongation produced by the 200 g mass.`,L[3],"m",{rel:.02,sol:`Δℓ = ${fmt(L[3])} m.`})
+,num(`What weight F_g does the 150 g mass give?`,.15*G0,"N",{rel:.01,sol:`0.150×9.81 = ${fmt(.15*G0)} N.`})
+,num(`Highlight all six points. What k does the fit give if you keep the outlier?`,kall,"N/m",{rel:.03,sol:`k = ${fmt(kall)} N/m.`})
+,num(`Percentage difference between k with five points and k with all six?`,kpd,"%",{rel:0,abs:2,sol:`|${fmt(kf)} − ${fmt(kall)}|/average × 100 = ${fmt(kpd,3)} %. One bad point shifts k noticeably.`})
+,num(`Using your k, how much elastic energy is stored at the 250 g point (½kΔℓ²)?`,Es,"J",{rel:.05,sol:`½ × ${fmt(kf)} × ${fmt(L[4])}² = ${fmt(Es)} J.`})
+,num(`Which mass would stretch the spring by exactly 10.0 cm?`,m10,"kg",{rel:.04,sol:`m = kΔℓ/g = ${fmt(kf)}×0.100/9.81 = ${fmt(m10)} kg.`})
+,mc(`The SI unit of the spring constant is:`,["N/m","N·m","kg","N"],"k = F/Δℓ.")]},
+   {title:"Oscillation: position from the motion sensor",intro:`The same spring now holds ${mo*1000} g and is set oscillating. The motion sensor below records its position.`,
+    given:[`Hanging mass m = ${mo*1000} g`,`Use k from the Hooke's law graph above`],xl:"Time",xu:"s",
+    plots:[P("Position","m",t,Y)],
+    qs:[num(`Place a coordinate on one crest and use Delta to the crest five oscillations later. What is the period T?`,Tm,"s",{rel:.02,sol:`Δt across 5 oscillations = ${fmt(t[c[5]]-t[c[0]])} s ⇒ T = ${fmt(Tm)} s.`}),
+     num(`What period does T = 2π√(m/k) predict with your k?`,Tt,"s",{rel:.025,sol:`T = 2π√(${mo}/${fmt(kf)}) = ${fmt(Tt)} s.`}),
+     num(`Percentage difference between the measured and predicted periods?`,pd,"%",{rel:0,abs:1.5,sol:`|${fmt(Tm)} − ${fmt(Tt)}| / ((${fmt(Tm)} + ${fmt(Tt)})/2) × 100 = ${fmt(pd,3)} %. The spring's own mass makes the real period slightly longer.`}),
+     num(`Find k from the measured period (k = 4π²m/T²).`,kT,"N/m",{rel:.04,sol:`k = 4π²×${mo}/${fmt(Tm)}² = ${fmt(kT)} N/m.`}),
+     mc(`The amplitude of the position graph slowly decreases. This shows:`,["Energy is being dissipated by air resistance and internal friction","The spring constant is increasing","The mass is decreasing","The period is getting shorter"],"Damping removes mechanical energy; the period stays the same.")
+,num(`Highlight several full oscillations. What is the equilibrium position (mean position)?`,yeq,"m",{rel:.015,sol:`Mean ≈ ${fmt(yeq)} m.`})
+,num(`What is the amplitude at the first crest (crest value − equilibrium)?`,A0,"m",{rel:.1,abs:.001,sol:`${fmt(Y[c[0]])} − ${fmt(yeq)} = ${fmt(A0)} m.`})
+,num(`What is the frequency of the oscillation?`,1/Tm,"Hz",{rel:.025,sol:`f = 1/${fmt(Tm)} = ${fmt(1/Tm)} Hz.`})
+,num(`Estimate the maximum speed of the mass, v_max ≈ 2πA/T.`,vmax,"m/s",{rel:.12,sol:`2π×${fmt(A0)}/${fmt(Tm)} = ${fmt(vmax)} m/s.`})
+,num(`After five oscillations, what percentage of the first-crest amplitude remains?`,ar,"%",{rel:0,abs:5,sol:`(${fmt(Y[c[5]])} − ${fmt(yeq)})/${fmt(A0)} × 100 = ${fmt(ar,3)} %.`})
+,mc(`If the hanging mass were made four times larger, the period would:`,["Double","Quadruple","Halve","Stay the same"],"T ∝ √m.")]}];
+}
+
+function gen6(R){
+  const M=rd(R.u(.25,.3),4),mu=R.u(.015,.035),m=Math.max(.003,Math.round(mu*M*1000)/1000),fx=m*G0*(1+R.u(-.09,.09)),v0=R.u(.25,.4),sl=R.u(-.004,.004),dt=.04,t0=rd(R.u(1,1.4),2),te=t0+R.u(2.2,3);
+  const t=ts(0,te+1,dt),V=[],F=[];
+  for(const s of t){if(s<t0){V.push(Math.max(0,v0*(s-(t0-.3))/.3)+R.g(.003));F.push(s>t0-.3?R.u(.1,.5):R.g(.005))}else if(s<te){V.push(v0+sl*(s-t0)+R.g(.003));F.push(fx+R.g(.006))}else{V.push(R.g(.002));F.push(R.g(.005))}}
+  const q=v=>rd(Math.round(v/dt)*dt,2),t1=q(t0+.2),t2=q(te-.12),I=span(t,t1,t2),ac=fit(pick(t,I),pick(V,I)).m,fm=mean(pick(F,I)),fr=m*G0,mr=m/M,me=fm/(M*G0),pe=Math.abs(me-mr)/mr*100;
+  const vm=mean(pick(V,I)),dd=trapz(pick(t,I),pick(V,I)),pdf=Math.abs(fm-fr)/((fm+fr)/2)*100,i1=I[0],i2=I.at(-1),Fpush=Math.max(...F.slice(0,near(t,t0)));
+  return[{title:"Car moving at (nearly) constant velocity",intro:"The car is given a short push and released; the extra hanging mass on the right was tuned until the velocity looked constant. The force plot gives the friction force during the motion.",
+    given:[`Car mass M = ${(M*1000).toFixed(1)} g`,`Extra hanging mass m = ${(m*1000).toFixed(1)} g`,`Analysis region: t = ${t1.toFixed(2)} s to ${t2.toFixed(2)} s`],xl:"Time",xu:"s",
+    plots:[P("Velocity","m/s",t,V),P("Force","N",t,F)],
+    qs:[num(`Highlight ${t1.toFixed(2)}–${t2.toFixed(2)} s and fit a line to the velocity. What is the car's acceleration?`,ac,"m/s²",{rel:0,abs:.01,sol:`Slope ≈ ${fmt(ac)} m/s², essentially zero (any value within ±0.01 m/s² of it, including 0, counts).`}),
+     mc(`What does that slope tell you?`,["The net force is about zero, so the car moves at constant velocity: Newton's 1st law","The car is speeding up","Friction is zero","The hanging masses are equal"],"a ≈ 0 ⇒ ΣF ≈ 0 ⇒ constant velocity."),
+     num(`Calculate the reference friction force f_k,ref = mg.`,fr,"N",{rel:.01,sol:`${m}×9.81 = ${fmt(fr)} N.`}),
+     num(`What is the experimental friction force (mean of the force data over the same region)?`,fm,"N",{rel:.04,sol:`Mean = ${fmt(fm)} N.`}),
+     num(`Reference coefficient of kinetic friction μ_k,ref = m/M?`,mr,"",{rel:.015,sol:`${m}/${M} = ${fmt(mr)}.`}),
+     num(`Experimental coefficient μ_k,exp = f_k,exp/(Mg)?`,me,"",{rel:.04,sol:`${fmt(fm)}/(${M}×9.81) = ${fmt(me)}.`}),
+     num(`Percentage error of μ_k,exp relative to μ_k,ref?`,pe,"%",{rel:0,abs:2,sol:`|${fmt(me)} − ${fmt(mr)}| / ${fmt(mr)} × 100 = ${fmt(pe,3)} %.`})
+,num(`What is the mean velocity over the analysis region?`,vm,"m/s",{rel:.03,sol:`≈ ${fmt(vm)} m/s.`})
+,num(`What distance does the car cover in the analysis region (area under v–t)?`,dd,"m",{rel:.04,sol:`Area ≈ ${fmt(dd)} m.`})
+,num(`What is the normal force on the car?`,M*G0,"N",{rel:.01,sol:`N = Mg = ${M}×9.81 = ${fmt(M*G0)} N.`})
+,num(`Percentage difference between the experimental and reference friction forces?`,pdf,"%",{rel:0,abs:2,sol:`|${fmt(fm)} − ${fmt(fr)}|/average × 100 = ${fmt(pdf,3)} %.`})
+,num(`With Δ between t = ${t1.toFixed(2)} s and ${t2.toFixed(2)} s on the velocity graph, what is Δv?`,V[i2]-V[i1],"m/s",{rel:0,abs:.015,sol:`${fmt(V[i2])} − ${fmt(V[i1])} = ${fmt(V[i2]-V[i1])} m/s ≈ 0.`})
+,num(`If the car's mass were doubled (same surfaces), what extra hanging mass m would keep constant velocity?`,2*m,"kg",{rel:.02,sol:`f_k = μ_k Mg doubles, so m doubles: ${fmt(2*m)} kg.`})
+,num(`What is the largest force reading during the hand push before release?`,Fpush,"N",{rel:.06,sol:`≈ ${fmt(Fpush)} N, which is why the push is excluded.`})
+,num(`How much work does friction do on the car over the analysis region (use f_k,exp and your distance)?`,-fm*dd,"J",{rel:.07,sol:`W = −f·d = −${fmt(fm)}×${fmt(dd)} = ${fmt(-fm*dd)} J (negative: friction opposes motion).`})
+,num(`At the mean velocity, how long would the car take to travel 0.50 m?`,.5/vm,"s",{rel:.04,sol:`0.50/${fmt(vm)} = ${fmt(.5/vm)} s.`})
+,mc(`In another run the velocity graph slopes upward. You should:`,["Remove a little of the extra hanging mass m","Add more extra hanging mass","Push harder","Nothing: that is constant velocity"],"An increasing v means mg exceeds friction.")
+,mc(`A likely reason μ_k,exp and μ_k,ref differ is:`,["Pulley friction and string mass, which the formula ignores","The car is at rest","g is not 9.81","Newton's first law is wrong"],"The derivation assumes massless strings and frictionless pulleys.")
+,mc(`A horizontal line on the velocity graph at v = ${fmt(vm,2)} m/s means:`,["Constant non-zero velocity, zero acceleration","The car is at rest","Constant acceleration","Increasing speed"],"Flat v–t ⇒ slope (acceleration) zero.")
+,num(`The force sensor sample in the region with the largest value: what is it? (use Highlight's range and Coordinates)`,Math.max(...pick(F,I)),"N",{rel:.05,sol:`Max ≈ ${fmt(Math.max(...pick(F,I)))} N; the scatter around the mean is sensor noise.`})]}];
+}
+
+function gen7(R){
+  const sc=R.pick([0,1,2]),mr=rd(R.u(.245,.255),4),mb0=rd(R.u(.245,.255),4),mb=sc===1?mb0+.25:mb0,e=sc===2?0:R.u(.94,.98),v1=R.u(.35,.55),tp=.5,tc=rd(R.u(2,2.6),2),dt=.05;
+  const t=ts(0,tc+2.5,dt),Vr=[],Vb=[],Pt=[],K=[],d=.012;
+  const vci=v1-d*(tc-tp-.2),vrf=(mr*vci-mb*e*vci)/(mr+mb),vbf=(mr*vci+mr*e*vci)/(mr+mb);
+  for(const s of t){let a=0,b=0;if(s<tp)a=0;else if(s<tp+.2)a=v1*(s-tp)/.2;else if(s<tc)a=v1-d*(s-tp-.2);else{const u=s-tc;a=vrf-Math.sign(vrf)*Math.min(Math.abs(vrf),d*u);b=vbf-Math.min(vbf,d*u)}
+    a+=R.g(.003);b+=R.g(.003);Vr.push(a);Vb.push(b);Pt.push(mr*a+mb*b);K.push(.5*mr*a*a+.5*mb*b*b)}
+  const ib=t.findLastIndex(s=>s<tc),ia=ib+1,pd=Math.abs(Pt[ib]-Pt[ia])/((Pt[ib]+Pt[ia])/2)*100,kr=K[ia]/K[ib]*100,pb=(mr*Vr[ib]+mb*Vb[ib]-mr*Vr[ia])/mb;
+  const ty=["Elastic: momentum and kinetic energy both conserved (within error)","Perfectly inelastic: carts move together, much kinetic energy lost","Superelastic: kinetic energy increased","Momentum not conserved: external force acted"];
+  const ord=sc===2?[1,0,2,3]:[0,1,2,3];
+  const vin=mr*Vr[ib]/(mr+mb),vel=2*mr*Vr[ib]/(mr+mb),Id7=span(t,rd(tp+.5,2),rd(tc-.2,2)),dec=fit(pick(t,Id7),pick(Vr,Id7)).m,Jb=mb*Vb[ia],Jr=mr*(Vr[ia]-Vr[ib]);
+  return[{title:"Two-cart collision",intro:`The red car is pushed toward the blue car, which is at rest.${sc===1?" Blue carries a 250 g mass bar.":""} You are not told which bumpers were used: work it out.`,
+    given:[`Red car m_r = ${(mr*1000).toFixed(1)} g`,`Blue car m_b = ${(mb*1000).toFixed(1)} g${sc===1?" (incl. 250 g bar)":""}`,`Velocity sample rate 20 Hz`],xl:"Time",xu:"s",
+    plots:[P("Velocity, red","m/s",t,Vr),P("Velocity, blue","m/s",t,Vb),P("P_tot","kg·m/s",t,Pt),P("KE_tot","J",t,K)],
+    qs:[num(`Place a multi-coordinate on the last point before the collision. What is P_tot there?`,Pt[ib],"kg·m/s",{rel:.03,hint:"The collision is where the blue velocity jumps from zero.",sol:`P_initial = ${fmt(Pt[ib])} kg·m/s at t = ${t[ib].toFixed(2)} s.`}),
+     num(`Place a second multi-coordinate on the first point after the collision. What is P_tot there?`,Pt[ia],"kg·m/s",{rel:.03,sol:`P_final = ${fmt(Pt[ia])} kg·m/s at t = ${t[ia].toFixed(2)} s.`}),
+     num(`Percentage difference between the momentum before and after?`,pd,"%",{rel:0,abs:1.5,sol:`|${fmt(Pt[ib])} − ${fmt(Pt[ia])}| / average × 100 = ${fmt(pd,3)} %. Momentum is conserved within error.`}),
+     num(`What percentage of the initial kinetic energy remains just after the collision (KE_f/KE_i × 100)?`,kr,"%",{rel:0,abs:2.5,sol:`${fmt(K[ia])}/${fmt(K[ib])} × 100 = ${fmt(kr,3)} %.`}),
+     mc(`So the collision is best classified as:`,ord.map(i=>ty[i]),sc===2?`Both cars end with the same velocity (${fmt(Vr[ia])} m/s) and only ~${fmt(kr,2)} % of KE remains.`:`About ${fmt(kr,2)} % of KE remains, so KE is (nearly) conserved: magnetic bumpers.`),
+     num(`Using the red velocities before and after, and conservation of momentum, predict blue's velocity right after the collision.`,pb,"m/s",{rel:.04,sol:`v_b,f = [m_r v_r,i + m_b v_b,i − m_r v_r,f]/m_b = [${mr}×${fmt(Vr[ib])} + ${fmt(mb)}×${fmt(Vb[ib])} − ${mr}×${fmt(Vr[ia])}]/${fmt(mb)} = ${fmt(pb)} m/s. Measured: ${fmt(Vb[ia])} m/s.`})
+,num(`Read the red car's velocity at the last point before the collision.`,Vr[ib],"m/s",{rel:.03,sol:`${fmt(Vr[ib])} m/s.`})
+,num(`Read the red car's velocity at the first point after the collision.`,Vr[ia],"m/s",{rel:.05,abs:.01,sol:`${fmt(Vr[ia])} m/s.`})
+,num(`Read the blue car's velocity at the first point after the collision.`,Vb[ia],"m/s",{rel:.03,sol:`${fmt(Vb[ia])} m/s.`})
+,num(`Calculate the red car's momentum just before the collision.`,mr*Vr[ib],"kg·m/s",{rel:.03,sol:`${mr}×${fmt(Vr[ib])} = ${fmt(mr*Vr[ib])} kg·m/s.`})
+,num(`Read KE_tot just before the collision.`,K[ib],"J",{rel:.03,sol:`${fmt(K[ib])} J.`})
+,num(`Read KE_tot just after the collision.`,K[ia],"J",{rel:.03,sol:`${fmt(K[ia])} J.`})
+,num(`How much kinetic energy is lost in the collision?`,K[ib]-K[ia],"J",{rel:.15,abs:.0015,sol:`${fmt(K[ib])} − ${fmt(K[ia])} = ${fmt(K[ib]-K[ia])} J.`})
+,num(`If the carts had stuck together, what common velocity would momentum conservation predict?`,vin,"m/s",{rel:.03,sol:`m_r v/(m_r + m_b) = ${mr}×${fmt(Vr[ib])}/${fmt(mr+mb)} = ${fmt(vin)} m/s.`})
+,num(`If the collision were perfectly elastic, what velocity would blue get? (v_b = 2m_r v/(m_r + m_b))`,vel,"m/s",{rel:.03,sol:`2×${mr}×${fmt(Vr[ib])}/${fmt(mr+mb)} = ${fmt(vel)} m/s.`})
+,num(`Highlight the red velocity from t = ${rd(tp+.5,2)} s to ${rd(tc-.2,2)} s. What is its slope (deceleration from friction)?`,dec,"m/s²",{rel:0,abs:.006,sol:`Slope ≈ ${fmt(dec)} m/s².`})
+,num(`What impulse does blue receive (m_b Δv_b)?`,Jb,"kg·m/s",{rel:.04,sol:`${fmt(mb)}×${fmt(Vb[ia])} = ${fmt(Jb)} N·s.`})
+,num(`What impulse does red receive (m_r Δv_r)? Keep the sign.`,Jr,"kg·m/s",{rel:.05,sol:`${mr}×(${fmt(Vr[ia])} − ${fmt(Vr[ib])}) = ${fmt(Jr)} N·s.`})
+,mc(`Comparing the two impulses shows:`,["They are about equal and opposite, as Newton's 3rd law requires","Blue's is twice red's","They have the same sign","Red's impulse is zero"],"Equal and opposite impulses ⇒ total momentum unchanged.")
+,mc(`After the collision, P_tot slowly decreases. The cause is:`,["Friction on the track acting over time","Momentum being created","The collision still happening","A sensor sign error"],"Friction is an external force; that is why readings are taken right at the collision.")
+,num(`At what time does the collision happen (blue velocity jumps)?`,t[ia],"s",{rel:0,abs:.06,sol:`≈ ${t[ia].toFixed(2)} s.`})]}];
+}
+
+function gen8(R){
+  const md=rd(R.u(118,124),1)/1000,rdk=rd(R.u(4.7,4.8),2)/100,mr=rd(R.u(460,480),1)/1000,ri=rd(R.u(2.65,2.75),2)/100,ro=rd(R.u(3.75,3.85),2)/100;
+  const Id=.5*md*rdk*rdk,Ir=.5*mr*(ri*ri+ro*ro),w0=R.u(20,35),al=R.u(.15,.4),td=rd(R.u(3,5),2),dt=.02,t=ts(0,td+3,dt),W=[];
+  const wd=w0-al*td,wf=Id*wd/(Id+Ir);
+  for(const s of t){let v;if(s<td)v=w0-al*s;else if(s<td+.06)v=wd+(wf-wd)*(s-td)/.06;else v=wf-al*.55*(s-td-.06);W.push(v+R.g(.02))}
+  const ib=t.findLastIndex(s=>s<td),ia=t.findIndex(s=>s>=td+.06),Li=Id*W[ib],Lf=(Id+Ir)*W[ia],pd=Math.abs(Li-Lf)/((Li+Lf)/2)*100,kr=(Id+Ir)*W[ia]**2/(Id*W[ib]**2)*100;
+  const t1=1,t2=rd(td-.5,2),al_f=fit(pick(t,span(t,t1,t2)),pick(W,span(t,t1,t2))).m;
+  const If=Id+Ir,wp=Id*W[ib]/If,pw=Math.abs(W[ia]-wp)/wp*100,KEi=.5*Id*W[ib]**2,KEf=.5*If*W[ia]**2,t3=rd(t[ia]+.2,2),t4=rd(t.at(-1)-.2,2),al2=fit(pick(t,span(t,t3,t4)),pick(W,span(t,t3,t4))).m,tau=Id*Math.abs(al_f);
+  return[{title:"Ring dropped on a spinning disk",intro:"The disk spins freely on the rotary motion sensor; the ring is then dropped centred onto it.",
+    given:[`Disk: m_d = ${(md*1000).toFixed(1)} g, r_d = ${(rdk*100).toFixed(2)} cm`,`Ring: m_r = ${(mr*1000).toFixed(1)} g, r_in = ${(ri*100).toFixed(2)} cm, r_out = ${(ro*100).toFixed(2)} cm`,`Sample rate 50 Hz`],xl:"Time",xu:"s",
+    plots:[P("Angular velocity","rad/s",t,W)],
+    qs:[num(`Calculate the disk's moment of inertia I_d = ½ m_d r_d².`,Id,"kg·m²",{rel:.015,hint:"Use kg and m. You can type 1.36e-4 for 1.36×10⁻⁴.",sol:`½ × ${fmt(md)} × ${fmt(rdk)}² = ${fsci(Id)} kg·m².`}),
+     num(`Calculate the ring's moment of inertia I_r = ½ m_r (r_in² + r_out²).`,Ir,"kg·m²",{rel:.015,sol:`½ × ${fmt(mr)} × (${fmt(ri)}² + ${fmt(ro)}²) = ${fsci(Ir)} kg·m².`}),
+     num(`Read ω at the last point before the ring makes contact.`,W[ib],"rad/s",{rel:.02,sol:`ω_i = ${fmt(W[ib])} rad/s at t = ${t[ib].toFixed(2)} s.`}),
+     num(`Read ω at the first point after the steep drop has ended.`,W[ia],"rad/s",{rel:.03,sol:`ω_f = ${fmt(W[ia])} rad/s at t = ${t[ia].toFixed(2)} s.`}),
+     num(`Percentage difference between L_i = I_d ω_i and L_f = (I_d + I_r) ω_f?`,pd,"%",{rel:0,abs:2,sol:`L_i = ${fsci(Li)}, L_f = ${fsci(Lf)} kg·m²/s ⇒ % diff = ${fmt(pd,3)} %.`}),
+     num(`What percentage of the rotational kinetic energy remains after the ring lands?`,kr,"%",{rel:0,abs:2,sol:`KE_f/KE_i = (I_d+I_r)ω_f² / (I_d ω_i²) × 100 = ${fmt(kr,3)} % (theory: I_d/(I_d+I_r) × 100 = ${fmt(Id/(Id+Ir)*100,3)} %).`}),
+     mc(`This collision between the ring and the disk is:`,["Inelastic: angular momentum conserved, kinetic energy not","Elastic: both conserved","Neither conserved","Kinetic energy conserved, angular momentum not"],"L is conserved (small % diff), but most KE is lost as the ring slides and then grips the disk."),
+     num(`Highlight t = ${t1.toFixed(2)} s to ${t2.toFixed(2)} s (before the drop) and fit a line. What is the angular acceleration due to bearing friction?`,al_f,"rad/s²",{rel:.08,abs:.02,sol:`Slope = ${fmt(al_f)} rad/s² (negative: the disk slowly loses speed).`})
+,num(`What is the moment of inertia after the ring lands, I_f = I_d + I_r?`,If,"kg·m²",{rel:.015,sol:`${fsci(Id)} + ${fsci(Ir)} = ${fsci(If)} kg·m².`})
+,num(`Using your ω_i, predict ω_f = I_d ω_i/(I_d + I_r).`,wp,"rad/s",{rel:.03,sol:`${fsci(Id)}×${fmt(W[ib])}/${fsci(If)} = ${fmt(wp)} rad/s.`})
+,num(`Percentage error of the measured ω_f relative to that prediction?`,pw,"%",{rel:0,abs:2,sol:`|${fmt(W[ia])} − ${fmt(wp)}|/${fmt(wp)} × 100 = ${fmt(pw,3)} %.`})
+,num(`Calculate the initial angular momentum L_i = I_d ω_i.`,Li,"kg·m²/s",{rel:.03,sol:`${fsci(Id)}×${fmt(W[ib])} = ${fsci(Li)} kg·m²/s.`})
+,num(`Calculate the initial rotational kinetic energy ½I_dω_i².`,KEi,"J",{rel:.04,sol:`½×${fsci(Id)}×${fmt(W[ib])}² = ${fmt(KEi)} J.`})
+,num(`Calculate the final rotational kinetic energy ½I_fω_f².`,KEf,"J",{rel:.05,sol:`½×${fsci(If)}×${fmt(W[ia])}² = ${fmt(KEf)} J.`})
+,num(`How much rotational kinetic energy is lost?`,KEi-KEf,"J",{rel:.05,sol:`${fmt(KEi)} − ${fmt(KEf)} = ${fmt(KEi-KEf)} J, turned into heat as the ring slides on the disk.`})
+,num(`Ratio ω_f/ω_i from your readings?`,W[ia]/W[ib],"",{rel:.04,sol:`${fmt(W[ia])}/${fmt(W[ib])} = ${fmt(W[ia]/W[ib],3)} ≈ I_d/I_f = ${fmt(Id/If,3)}.`})
+,num(`Use Delta from the last point before contact to the first settled point. How long does the drop in ω last?`,t[ia]-t[ib],"s",{rel:0,abs:.04,sol:`≈ ${fmt(t[ia]-t[ib])} s.`})
+,num(`Highlight t = ${t3.toFixed(2)} s to ${t4.toFixed(2)} s (after the drop) and fit a line. What is the angular acceleration now?`,al2,"rad/s²",{rel:.15,abs:.03,sol:`Slope ≈ ${fmt(al2)} rad/s².`})
+,num(`Using I_d and the angular acceleration before the drop, what is the friction torque on the disk?`,tau,"N·m",{rel:.1,sol:`τ = I_d|α| = ${fsci(Id)}×${fmt(Math.abs(al_f))} = ${fsci(tau)} N·m.`})
+,mc(`The disk loses speed more slowly (smaller |α|) after the ring lands, mainly because:`,["The moment of inertia is larger, so a similar friction torque gives a smaller α","The ring adds energy","Friction disappears","Angular momentum increases"],"α = τ/I.")
+,mc(`Why must the ring land centred on the disk?`,["So it rotates about its own centre and I_r = ½m_r(r_in² + r_out²) applies","To make it heavier","To stop the sensor","So kinetic energy is conserved"],"An off-centre ring would need the parallel-axis theorem.")]}];
+}
+
+const EXP=[
+ {n:0,short:"Intro",title:"Introduction to the physics lab",obj:"Accuracy, precision, significant figures, percentage error and difference, vernier and micrometer readings.",gen:null},
+ {n:1,short:"1 · x–v–a",title:"Position, velocity and acceleration",obj:"Slopes, tangents and areas on x–t, v–t and a–t graphs of a fan cart.",gen:gen1},
+ {n:2,short:"2 · Pendulum",title:"Pendulum energy",obj:"Conversion between kinetic and potential energy, period, height from angle, energy loss.",gen:gen2},
+ {n:3,short:"3 · Bouncing ball",title:"Bouncing ball energy",obj:"Coefficient of restitution, mechanical energy lost at impacts, video analysis.",gen:gen3},
+ {n:4,short:"4 · Newton 2nd",title:"Newton's 2nd law",obj:"Acceleration from the v–t fit, mean force, mass from the F–a slope.",gen:gen4},
+ {n:5,short:"5 · Hooke's law",title:"Hooke's law and spring oscillations",obj:"Spring constant from F–Δℓ, period from oscillation data, T = 2π√(m/k).",gen:gen5},
+ {n:6,short:"6 · Newton 1st",title:"Newton's 1st law and kinetic friction",obj:"Constant velocity at zero net force; μ_k from hanging mass and from force data.",gen:gen6},
+ {n:7,short:"7 · Momentum",title:"Linear momentum: collisions",obj:"Momentum and kinetic energy before and after elastic and perfectly inelastic collisions.",gen:gen7},
+ {n:8,short:"8 · Angular momentum",title:"Conservation of angular momentum",obj:"Moments of inertia, ω before and after, L conservation and KE loss.",gen:gen8}];
+
+/* ---------- state ---------- */
+let S={exp:1,seed:{},done:{}};
+try{const s=JSON.parse(localStorage.getItem("plb")||"null");if(s&&s.done)S=s}catch(e){}
+const H=window.claude?.hot;
+const save=()=>{try{localStorage.setItem("plb",JSON.stringify(S))}catch(e){}};
+H?.snapshot?.(()=>S);
+const seedOf=n=>S.seed[n]??(S.seed[n]=1000+n*7919);
+
+/* ---------- graph widget ---------- */
+const TOOLS=[["coord","Coordinates"],["delta","Delta"],["hl","Highlight + fit"],["tan","Tangent"]];
+const TIPS={coord:"Click to drop a multi-coordinate (it reads every plot). Drag a marker, or use ◀ ▶ or the arrow keys, to step one data point at a time.",
+ delta:"Click a first point, then a second: the readout gives Δ between them. A third click starts a new pair.",
+ hl:"Drag across the graph (or type the range) to highlight data. The readout gives the linear fit m, b, r, the mean and the area for every plot.",
+ tan:"Click a point on a plot to draw the tangent there and read its slope."};
+const graphs=[];
+function mkGraph(host,st){
+  const Gr={st,mode:"coord",pins:[],sel:-1,dp:[],hl:null,tans:[],hov:null,drag:null};
+  const shared=!st.plots.some(p=>p.sc);Gr.shared=shared;
+  host.innerHTML=`<div class="panel"><div class="tools">${TOOLS.map(([k,l])=>`<button data-m="${k}" aria-pressed="${k==="coord"}">${l}</button>`).join("")}
+   <button data-a="prev" aria-label="Step marker back">◀</button><button data-a="next" aria-label="Step marker forward">▶</button><span class="sep"></span><button data-a="clr">Clear</button><div class="tip"></div></div>
+   <canvas class="g" tabindex="0" aria-label="${esc(st.title)} graph"></canvas><div class="ro"></div></div>`;
+  const cv=host.querySelector("canvas"),ro=host.querySelector(".ro"),tip=host.querySelector(".tip");Gr.cv=cv;Gr.ro=ro;
+  const xs=st.plots.flatMap(p=>p.x);let x0=Math.min(...xs),x1=Math.max(...xs);if(!shared){x0=Math.min(0,x0)}const pad=(x1-x0)*.03;Gr.x0=x0-(shared?0:pad);Gr.x1=x1+pad;
+  Gr.yr=st.plots.map(p=>{let a=Math.min(...p.y),b=Math.max(...p.y);if(p.sc)a=Math.min(0,a);const d=(b-a)||1;return[a-d*.08,b+d*.1]});
+  const L=()=>{const W=cv.clientWidth,ph=W<560?118:150;return{W,ML:W<560?54:66,MR:12,MT:10,PH:ph,GAP:10,H:10+st.plots.length*(ph+10)+56}};
+  Gr.L=L;
+  const X=(x,l)=>l.ML+(x-Gr.x0)/(Gr.x1-Gr.x0)*(l.W-l.ML-l.MR),IX=(px,l)=>Gr.x0+(px-l.ML)/(l.W-l.ML-l.MR)*(Gr.x1-Gr.x0);
+  const Y=(p,y,l)=>{const[a,b]=Gr.yr[p],t=l.MT+p*(l.PH+l.GAP);return t+l.PH-(y-a)/(b-a)*l.PH};
+  Gr.X=X;Gr.Y=Y;Gr.IX=IX;
+  const pAt=(py,l)=>Math.max(0,Math.min(st.plots.length-1,Math.floor((py-l.MT)/(l.PH+l.GAP))));
+  const nearPt=(p,px,py,l)=>{const pl=st.plots[p];let bi=0,bd=1e9;pl.x.forEach((x,i)=>{const d=(X(x,l)-px)**2+(pl.sc?(Y(p,pl.y[i],l)-py)**2:0);if(d<bd){bd=d;bi=i}});return bi};
+  const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+  cv.addEventListener("pointerdown",e=>{const l=L(),[px,py]=pos(e),p=pAt(py,l);cv.focus();
+    if(Gr.mode==="coord"){
+      const hit=Gr.pins.findIndex(q=>Math.abs(X(st.plots[q.p].x[q.i],l)-px)<9&&(shared||q.p===p));
+      if(hit>=0){Gr.sel=hit;Gr.drag="pin"}else{const pin={p:shared?0:p,i:nearPt(shared?0:p,px,py,l)};if(Gr.pins.length>=6)Gr.pins.shift();Gr.pins.push(pin);Gr.sel=Gr.pins.length-1;Gr.drag="pin"}
+      cv.setPointerCapture(e.pointerId)}
+    else if(Gr.mode==="delta"){if(Gr.dp.length>=2)Gr.dp=[];Gr.dp.push({p:shared?0:p,i:nearPt(shared?0:p,px,py,l)});Gr.sel=-2}
+    else if(Gr.mode==="hl"){const x=IX(px,l);Gr.hl=[x,x];Gr.drag="hl";cv.setPointerCapture(e.pointerId)}
+    else if(Gr.mode==="tan"){if(st.plots[p].sc)return;const i=nearPt(p,px,py,l);if(Gr.tans.length>=4)Gr.tans.shift();Gr.tans.push({p,i})}
+    draw(Gr);read(Gr)});
+  cv.addEventListener("pointermove",e=>{const l=L(),[px,py]=pos(e),p=pAt(py,l);
+    if(Gr.drag==="pin"){const q=Gr.pins[Gr.sel];q.i=nearPt(q.p,px,py,l);read(Gr)}
+    else if(Gr.drag==="hl"){Gr.hl[1]=IX(px,l);read(Gr)}
+    Gr.hov={p,i:nearPt(shared?0:p,px,py,l)};draw(Gr)});
+  const up=()=>{if(Gr.drag==="hl"&&Gr.hl){Gr.hl.sort((a,b)=>a-b);const l=L();if(Math.abs(X(Gr.hl[1],l)-X(Gr.hl[0],l))<4)Gr.hl=null}Gr.drag=null;draw(Gr);read(Gr)};
+  cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+  cv.addEventListener("pointerleave",()=>{Gr.hov=null;draw(Gr)});
+  const step=d=>{const q=Gr.sel>=0?Gr.pins[Gr.sel]:Gr.sel===-2?Gr.dp.at(-1):null;if(!q)return;const n=st.plots[q.p].x.length;q.i=Math.max(0,Math.min(n-1,q.i+d));draw(Gr);read(Gr)};
+  cv.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){step(-1);e.preventDefault()}if(e.key==="ArrowRight"){step(1);e.preventDefault()}});
+  host.querySelector(".tools").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+    if(b.dataset.m){Gr.mode=b.dataset.m;host.querySelectorAll("[data-m]").forEach(x=>x.setAttribute("aria-pressed",x===b));tip.textContent=TIPS[Gr.mode]}
+    if(b.dataset.a==="prev")step(-1);if(b.dataset.a==="next")step(1);
+    if(b.dataset.a==="clr"){Gr.pins=[];Gr.dp=[];Gr.hl=null;Gr.tans=[];Gr.sel=-1}
+    draw(Gr);read(Gr)});
+  ro.addEventListener("change",e=>{const a=parseFloat(ro.querySelector("#hla")?.value),b=parseFloat(ro.querySelector("#hlb")?.value);if(e.target.matches(".rng input")&&isFinite(a)&&isFinite(b)){Gr.hl=[Math.min(a,b),Math.max(a,b)];draw(Gr);read(Gr)}});
+  tip.textContent=TIPS.coord;
+  graphs.push(Gr);draw(Gr);read(Gr);
+}
+function tanFit(pl,i){const a=Math.max(0,i-2),b=Math.min(pl.x.length-1,i+2),ix=[];for(let k=a;k<=b;k++)ix.push(k);return fit(pick(pl.x,ix),pick(pl.y,ix))}
+function hlIdx(Gr,p){const pl=Gr.st.plots[p];return span(pl.x,Gr.hl[0],Gr.hl[1])}
+function ticks(a,b,n){const s=(b-a)/n,m=10**Math.floor(Math.log10(s)),f=s/m,st=(f<1.5?1:f<3?2:f<7?5:10)*m,r=[];for(let v=Math.ceil(a/st)*st;v<=b+1e-12;v+=st)r.push(+v.toPrecision(10));return r}
+function probe(v){const s=document.createElement("span");s.style.color=`var(${v})`;document.body.appendChild(s);const c=getComputedStyle(s).color;s.remove();return c}
+function draw(Gr){
+  const{cv,st}=Gr,l=Gr.L(),dpr=window.devicePixelRatio||1,cs=getComputedStyle(document.body);
+  cv.style.height=l.H+"px";cv.width=Math.round(l.W*dpr);cv.height=Math.round(l.H*dpr);
+  const c=cv.getContext("2d");c.setTransform(dpr,0,0,dpr,0,0);
+  const ink=cs.color,mute=probe("--mute"),line=probe("--line"),bg=probe("--card"),small=l.W<560;
+  c.fillStyle=bg;c.fillRect(0,0,l.W,l.H);c.font=`${small?11:12}px Inter,sans-serif`;
+  const xt=ticks(Gr.x0,Gr.x1,small?5:9);
+  st.plots.forEach((pl,p)=>{const top=l.MT+p*(l.PH+l.GAP),[a,b]=Gr.yr[p],col=COL[p%COL.length];
+    c.strokeStyle=line;c.lineWidth=1;c.strokeRect(l.ML+.5,top+.5,l.W-l.ML-l.MR,l.PH);
+    c.fillStyle=mute;c.textAlign="right";c.textBaseline="middle";
+    ticks(a,b,4).forEach(v=>{const y=Gr.Y(p,v,l);if(y<top||y>top+l.PH)return;c.strokeStyle=line;c.beginPath();c.moveTo(l.ML,y+.5);c.lineTo(l.W-l.MR,y+.5);c.stroke();c.fillText(fmt(v,3),l.ML-4,y)});
+    xt.forEach(v=>{const x=Gr.X(v,l);c.strokeStyle=line;c.beginPath();c.moveTo(x+.5,top);c.lineTo(x+.5,top+l.PH);c.stroke()});
+    if(a<0&&b>0){c.strokeStyle=mute;c.beginPath();const y0=Gr.Y(p,0,l);c.moveTo(l.ML,y0);c.lineTo(l.W-l.MR,y0);c.stroke()}
+    c.save();c.translate(12,top+l.PH/2);c.rotate(-Math.PI/2);c.textAlign="center";c.fillStyle=col;c.font=`600 ${small?11:12}px Inter,sans-serif`;c.fillText(`${pl.name} (${pl.unit})`,0,0);c.restore();
+    c.save();c.beginPath();c.rect(l.ML,top,l.W-l.ML-l.MR,l.PH);c.clip();
+    if(Gr.hl){const xa=Gr.X(Gr.hl[0],l),xb=Gr.X(Gr.hl[1],l);c.fillStyle="rgba(18,64,224,.13)";c.fillRect(Math.min(xa,xb),top,Math.abs(xb-xa),l.PH)}
+    if(!pl.sc){c.strokeStyle=col;c.lineWidth=1.3;c.beginPath();pl.x.forEach((x,i)=>{const X=Gr.X(x,l),Y=Gr.Y(p,pl.y[i],l);i?c.lineTo(X,Y):c.moveTo(X,Y)});c.stroke()}
+    c.fillStyle=col;const r=pl.sc?4.5:(pl.x.length>260?1.3:1.9);pl.x.forEach((x,i)=>{c.beginPath();c.arc(Gr.X(x,l),Gr.Y(p,pl.y[i],l),r,0,7);c.fill()});
+    if(Gr.hl){const ix=hlIdx(Gr,p),f=fit(pick(pl.x,ix),pick(pl.y,ix));if(f){c.strokeStyle=ink;c.lineWidth=1.6;c.setLineDash([6,4]);c.beginPath();const xa=pl.sc?Gr.x0:Gr.hl[0],xb=pl.sc?Gr.x1:Gr.hl[1];c.moveTo(Gr.X(xa,l),Gr.Y(p,f.m*xa+f.b,l));c.lineTo(Gr.X(xb,l),Gr.Y(p,f.m*xb+f.b,l));c.stroke();c.setLineDash([])}}
+    Gr.tans.filter(q=>q.p===p).forEach(q=>{const f=tanFit(pl,q.i),w=(Gr.x1-Gr.x0)*.12,xm=pl.x[q.i];c.strokeStyle="#e2711d";c.lineWidth=2;c.beginPath();c.moveTo(Gr.X(xm-w,l),Gr.Y(p,f.m*(xm-w)+f.b,l));c.lineTo(Gr.X(xm+w,l),Gr.Y(p,f.m*(xm+w)+f.b,l));c.stroke();
+      c.fillStyle="#e2711d";c.beginPath();c.arc(Gr.X(xm,l),Gr.Y(p,pl.y[q.i],l),4,0,7);c.fill()});
+    c.restore()});
+  c.fillStyle=mute;c.textAlign="center";c.textBaseline="top";const yb=l.MT+st.plots.length*(l.PH+l.GAP)-l.GAP+4;
+  xt.forEach(v=>{const x=Gr.X(v,l);if(x>=l.ML&&x<=l.W-l.MR)c.fillText(fmt(v,3),x,yb)});
+  c.fillStyle=ink;c.font=`600 ${small?11:12}px Inter,sans-serif`;c.fillText(`${st.xl} (${st.xu})`,(l.ML+l.W-l.MR)/2,yb+16);
+  const mark=(q,colr,lab)=>{const pl=st.plots[q.p],x=Gr.X(pl.x[q.i],l);c.strokeStyle=colr;c.lineWidth=1.2;c.setLineDash([4,3]);c.beginPath();
+    if(Gr.shared){c.moveTo(x,l.MT);c.lineTo(x,yb-4)}else{const t=l.MT+q.p*(l.PH+l.GAP);c.moveTo(x,t);c.lineTo(x,t+l.PH)}c.stroke();c.setLineDash([]);
+    const ps=Gr.shared?st.plots.map((_,k)=>k):[q.p];
+    ps.forEach(k=>{const y=Gr.Y(k,st.plots[k].y[q.i],l);c.fillStyle=colr;c.beginPath();c.arc(x,y,4,0,7);c.fill();
+      const txt=Gr.shared?fmt(st.plots[k].y[q.i]):`${fmt(pl.x[q.i])}, ${fmt(pl.y[q.i])}`;c.font=`${small?10.5:11.5}px Inter,sans-serif`;const w=c.measureText(txt).width+8,left=x+w+8>l.W-l.MR?x-w-6:x+6;
+      c.fillStyle=bg;c.strokeStyle=colr;c.fillRect(left,y-18,w,16);c.strokeRect(left+.5,y-17.5,w,16);c.fillStyle=ink;c.textAlign="left";c.textBaseline="middle";c.fillText(txt,left+4,y-10)});
+    if(Gr.shared){c.font=`600 ${small?10.5:11.5}px Inter,sans-serif`;const tt=`${lab} ${fmt(pl.x[q.i])} ${st.xu}`,w=c.measureText(tt).width+8;c.fillStyle=colr;c.fillRect(x-w/2,yb+30,w,17);c.fillStyle="#fff";c.textAlign="center";c.fillText(tt,x,yb+39)}};
+  Gr.pins.forEach((q,k)=>mark(q,k===Gr.sel?"#1240e0":"#5a6b9e",`C${k+1}`));
+  Gr.dp.forEach((q,k)=>mark(q,"#0f9d8a",k?"Δ→":"Δ"));
+  if(Gr.hov&&!Gr.drag){const q=Gr.hov,pl=st.plots[Gr.shared?0:q.p],x=Gr.X(pl.x[q.i],l);c.strokeStyle=mute;c.globalAlpha=.5;c.beginPath();c.moveTo(x+.5,l.MT);c.lineTo(x+.5,yb-4);c.stroke();c.globalAlpha=1}
+}
+function read(Gr){
+  const{st,ro}=Gr,P=st.plots,xu=st.xu;let h="";
+  if(Gr.pins.length){h+=`<div><div class="lab">Coordinates</div><div class="scroll"><table><tr><th></th>${Gr.shared?`<th>${esc(st.xl)} (${xu})</th>`+P.map(p=>`<th>${esc(p.name)} (${p.unit})</th>`).join(""):`<th>Plot</th><th>${esc(st.xl)} (${xu})</th><th>y</th>`}</tr>
+    ${Gr.pins.map((q,k)=>`<tr><td><b>C${k+1}</b></td>${Gr.shared?`<td>${fmt(P[0].x[q.i])}</td>`+P.map(p=>`<td>${fmt(p.y[q.i])}</td>`).join(""):`<td>${esc(P[q.p].name)}</td><td>${fmt(P[q.p].x[q.i])}</td><td>${fmt(P[q.p].y[q.i])} ${P[q.p].unit}</td>`}</tr>`).join("")}</table></div></div>`}
+  if(Gr.dp.length){const[a,b]=Gr.dp;h+=`<div><div class="lab">Delta</div>`;
+    if(b&&(Gr.shared||a.p===b.p)){const pa=P[a.p];h+=`<div class="scroll"><table><tr><th>Δ${esc(st.xl)} (${xu})</th>${(Gr.shared?P:[pa]).map(p=>`<th>Δ${esc(p.name)} (${p.unit})</th>`).join("")}</tr><tr><td>${fmt(pa.x[b.i]-pa.x[a.i])}</td>${(Gr.shared?P:[pa]).map(p=>`<td>${fmt(p.y[b.i]-p.y[a.i])}</td>`).join("")}</tr></table></div>`}
+    else h+=`<div class="empty">First point at ${fmt(P[a.p].x[a.i])} ${xu}. Click a second point${Gr.shared?"":" on the same plot"}.</div>`;h+=`</div>`}
+  if(Gr.hl||Gr.mode==="hl"){const hv=Gr.hl||[];h+=`<div><div class="lab">Highlighted data</div><div class="rng"><label for="hla">From</label><input id="hla" inputmode="decimal" value="${hv.length?+hv[0].toFixed(3):""}"><label for="hlb">to</label><input id="hlb" inputmode="decimal" value="${hv.length?+hv[1].toFixed(3):""}"><span class="u">${xu}</span></div>`;
+    if(Gr.hl){h+=`<div class="scroll"><table><tr><th>Plot</th><th>N</th><th>Mean</th><th>Slope m</th><th>Intercept b</th><th>r</th><th>Area</th></tr>${P.map((p,k)=>{const ix=hlIdx(Gr,k),xs=pick(p.x,ix),ys=pick(p.y,ix),f=fit(xs,ys);
+      return`<tr><td>${esc(p.name)}</td><td>${ix.length}</td><td>${ix.length?fmt(mean(ys))+" "+p.unit:"—"}</td><td>${f?fmt(f.m)+` ${p.unit}/${xu}`:"—"}</td><td>${f?fmt(f.b)+" "+p.unit:"—"}</td><td>${f?f.r.toFixed(3):"—"}</td><td>${ix.length>1&&!p.sc?fmt(trapz(xs,ys))+` ${p.unit}·${xu}`:"—"}</td></tr>`}).join("")}</table></div>`}
+    h+=`</div>`}
+  if(Gr.tans.length){h+=`<div><div class="lab">Tangent slopes</div><div class="scroll"><table><tr><th>Plot</th><th>at ${esc(st.xl)} (${xu})</th><th>Slope m</th></tr>${Gr.tans.map(q=>{const p=P[q.p];return`<tr><td>${esc(p.name)}</td><td>${fmt(p.x[q.i])}</td><td>${fmt(tanFit(p,q.i).m)} ${p.unit}/${xu}</td></tr>`}).join("")}</table></div></div>`}
+  if(!h)h=`<div class="empty">No analysis yet. Pick a tool above and click on the graph.</div>`;
+  ro.innerHTML=h;
+}
+let rz;const ro=new ResizeObserver(()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(()=>graphs.forEach(draw))});
+new MutationObserver(()=>graphs.forEach(draw)).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",()=>graphs.forEach(draw));
+
+/* ---------- questions ---------- */
+function parseNum(s){s=String(s).trim().replace(/,/g,".").replace(/\s/g,"").replace(/[x×*]10\^?/i,"e").replace(/[–−]/g,"-");if(!s)return NaN;return Number(s)}
+function qHTML(id,no,q){
+  const d=S.done[id];let body="";
+  if(q.k==="mc"){body=`<div class="opts" role="group">${q.order.map(j=>{let cl="opt";if(d){if(j===0&&d.ok)cl+=" right pick";else if(j===d.v)cl+=" wrong pick";}return`<button class="${cl}" data-o="${j}">${esc(q.opts[j])}</button>`}).join("")}</div>`}
+  else body=`<div class="numrow"><input id="in-${id}" inputmode="decimal" autocomplete="off" aria-label="Answer" value="${d?esc(d.v):""}">${q.unit?`<span class="u">${esc(q.unit)}</span>`:""}<button class="btn pri" data-chk>Check</button></div>${q.hint?`<div class="hint">Tool: ${esc(q.hint)}</div>`:""}`;
+  let fb="";if(d)fb=d.ok?`<span class="v ok">Correct.</span>`:`<span class="v no">Not quite. Try again or show the solution.</span>`;
+  return`<div class="q" data-id="${id}"><div class="hd"><span class="n">${no}</span><span class="tx">${esc(q.q)}</span></div>${body}<div class="fb">${fb}</div><button class="linkb" data-sol>${d?.sh?"Hide solution":"Show solution"}</button><div class="sol" ${d?.sh?"":"hidden"}>${q.k==="mc"?`<b>Answer:</b> ${esc(q.opts[0])}. `:`<b>Answer:</b> ${q.ans>0&&q.ans<.01?fsci(q.ans):fmt(q.ans)}${q.unit?" "+esc(q.unit):""}. `}${q.sol}</div></div>`;
+}
+const QS={};
+function render(){
+  graphs.length=0;const E=EXP.find(e=>e.n===S.exp)||EXP[1];const app=document.getElementById("app");
+  document.getElementById("nav").innerHTML=EXP.map(e=>`<button data-x="${e.n}" aria-current="${e.n===E.n}">${esc(e.short)}</button>`).join("");
+  const R0=RNG(E.n*101+7),cq=C[E.n].map((c,i)=>({k:"mc",q:c[0],opts:c[1],sol:esc(c[2]),order:R0.shuf(c[1].map((_,j)=>j))}));
+  let h=`<div class="exphead"><div><h2>${E.n?`Experiment ${E.n}: `:""}${esc(E.title)}</h2><p>${esc(E.obj)}</p></div><div class="acts">${E.gen?`<button class="btn pri" data-new>New data set</button>`:""}<button class="btn" data-reset>Reset answers</button></div></div>
+   <h3 class="part">Part A · Concept check</h3><p class="partnote">${cq.length} concept questions in the style of the THEORY_MA assignments.</p><div class="qs">`;
+  cq.forEach((q,i)=>{const id=`e${E.n}c${i}`;QS[id]=q;h+=qHTML(id,i+1,q)});h+=`</div>`;
+  if(E.gen){const sd=seedOf(E.n),R=RNG(sd),sts=E.gen(R);
+    sts.forEach((st,s)=>{h+=`<section class="stim"><h3>Part ${String.fromCharCode(66+s)} · ${esc(st.title)}</h3><p class="intro">${esc(st.intro)}</p><div class="given">${st.given.map(g=>`<span>${esc(g)}</span>`).join("")}</div><div class="gh" data-s="${s}"></div>
+      <p class="sample">Simulated Capstone-style data, data set #${sd}. Press New data set for fresh numbers.</p><div class="qs">`;
+      st.qs.forEach((q,i)=>{const id=`e${E.n}s${sd}p${s}q${i}`;if(q.k==="mc")q.order=R.shuf(q.opts.map((_,j)=>j));QS[id]=q;h+=qHTML(id,i+1,q)});h+=`</div></section>`});
+    app.innerHTML=h;app.querySelectorAll(".gh").forEach(el=>{const G=mkGraph(el,sts[+el.dataset.s])});graphs.forEach(g=>ro.observe(g.cv))}
+  else app.innerHTML=h;
+  score();
+  const cur=document.querySelector('#nav [aria-current=true]'),nv=document.getElementById("nav");if(cur)nv.scrollLeft=cur.offsetLeft-nv.clientWidth/2+cur.clientWidth/2;
+}
+function score(){
+  const E=S.exp,ids=Object.keys(QS).filter(i=>i.startsWith(`e${E}c`)||i.startsWith(`e${E}s${S.seed[E]??""}`)),here=ids.filter(i=>document.querySelector(`[data-id="${i}"]`));
+  const ok=here.filter(i=>S.done[i]?.ok).length,all=Object.values(S.done).filter(d=>d.ok).length;
+  document.getElementById("score").innerHTML=`<span>This page <b>${ok}</b> / ${here.length} correct</span><span>All time <b>${all}</b> correct</span>`;
+}
+document.addEventListener("click",e=>{
+  const nb=e.target.closest("[data-x]");if(nb){S.exp=+nb.dataset.x;location.hash="exp-"+S.exp;save();render();window.scrollTo({top:0});return}
+  if(e.target.closest("[data-new]")){S.seed[S.exp]=Math.floor(Math.random()*900000)+1000;save();render();return}
+  if(e.target.closest("[data-reset]")){Object.keys(S.done).forEach(k=>{if(k.startsWith(`e${S.exp}`))delete S.done[k]});save();render();return}
+  const card=e.target.closest(".q");if(!card)return;const id=card.dataset.id,q=QS[id];
+  const o=e.target.closest("[data-o]");
+  if(o){const v=+o.dataset.o;S.done[id]={v,ok:v===0,sh:S.done[id]?.sh};upd(card,id,q)}
+  if(e.target.closest("[data-chk]")){const raw=card.querySelector("input").value,v=parseNum(raw);
+    if(!isFinite(v)){card.querySelector(".fb").innerHTML=`<span class="v no">Enter a number (e.g. 0.245 or 1.36e-4).</span>`;return}
+    const tol=Math.max(q.rel*Math.abs(q.ans),q.abs);S.done[id]={v:raw,ok:Math.abs(v-q.ans)<=tol+1e-12,sh:S.done[id]?.sh};upd(card,id,q)}
+  if(e.target.closest("[data-sol]")){const d=S.done[id]||(S.done[id]={v:q.k==="mc"?-1:"",ok:false});d.sh=!d.sh;upd(card,id,q)}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".numrow input")){e.target.closest(".q").querySelector("[data-chk]").click()}});
+function upd(card,id,q){save();const no=card.querySelector(".n").textContent,t=document.createElement("div");t.innerHTML=qHTML(id,no,q);const nw=t.firstElementChild;card.replaceWith(nw);score()}
+function fromHash(){const m=/^#exp-(\d)$/.exec(location.hash);if(m&&EXP.some(e=>e.n===+m[1]))S.exp=+m[1]}
+addEventListener("hashchange",()=>{fromHash();render()});
+const start=d=>{if(d&&d.done)S=d;fromHash();render()};
+H?.ready?H.ready(start):start();
+}
+</script>
+</body>
+</html>
